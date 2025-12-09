@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>
+   食物识别结果
+  </title> 
+  <script src="../javascript/reload.js">
+  </script> 
+  <script src="./1975900335952101376/resource_578310000.js">
+  </script> 
+  <link href="./1975900335952101376/all.min.css" rel="stylesheet"> 
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#34D399',
+        // 品牌绿色
+        secondary: '#F3F4F6',
+        // 浅灰色背景
+        neutral: '#6B7280',
+        // 中性文本色
+        warm: '#F59E0B',
+        // 温性区域颜色
+        cold: '#3B82F6' // 寒性区域颜色
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+};
+  </script> 
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .energy-bar {
+                @apply h-4 rounded-full bg-gray-200 relative overflow-hidden;
+            }
+            .energy-marker {
+                @apply absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-black rounded-full;
+            }
+            .btn-outline {
+                @apply border border-gray-300 rounded-lg py-3 px-4 text-center font-medium transition-all duration-300 hover:bg-gray-50;
+            }
+            .btn-text {
+                @apply text-neutral rounded-lg py-3 px-4 text-center font-medium transition-all duration-300 hover:text-primary;
+            }
+        }
+  </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-gray-50 font-sans text-gray-800 min-h-screen"> 
+  <!-- [MODULE] a7b_主内容区域 --> 
+  <div class="min-h-screen flex flex-col"> 
+   <!-- [MODULE] 8c2_扫描结果页面 --> 
+   <div class="flex-1 p-4"> 
+    <!-- [MODULE] d1e_扫描结果页面:顶部导航 --> 
+    <div class="flex justify-between items-center mb-6"> 
+     <button class="p-2 rounded-full hover:bg-gray-100 transition-colors" id="back-btn"> <i class="fas fa-arrow-left text-gray-600"> </i> </button> 
+     <h1 class="text-xl font-semibold text-center"> 扫描结果 </h1> 
+     <div class="w-10"> 
+     </div> 
+     <!-- 占位，保持居中 --> 
+    </div> 
+    <!-- [/MODULE] d1e_扫描结果页面:顶部导航 -- 包含返回按钮和页面标题 --> 
+    <!-- [MODULE] 2f9_扫描结果页面:识别结果区 --> 
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-6"> 
+     <div class="flex items-center"> 
+      <div class="w-20 h-20 rounded-lg overflow-hidden mr-4"> 
+       <img alt="小米南瓜粥" class="w-full h-full object-cover" src="./1975900335952101376/61d56354c1b355571199debe000560b3.png"> 
+      </div> 
+      <div> 
+       <h2 class="text-xl font-bold"> 小米南瓜粥 </h2> 
+       <p class="text-sm text-gray-500"> Millet &amp; Pumpkin Porridge </p> 
+       <p class="text-sm text-gray-700 font-medium"> <i class="fas fa-fire-alt mr-1 text-orange-500"></i> 120 kcal per 100g </p> 
+       <div class="mt-1 flex items-center"> 
+        <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full"> <i class="fas fa-check-circle mr-1"> </i> Confirmed by AI </span> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] 2f9_扫描结果页面:识别结果区 -- 左侧显示食物缩略图，右侧显示食物名称和AI确认标签 --> 
+    <!-- [MODULE] 5g7_扫描结果页面:食物属性分析卡 --> 
+    <div class="bg-white rounded-xl shadow-sm p-5 mb-6"> 
+     <h3 class="text-lg font-semibold mb-4"> 能量属性分析 </h3> 
+     <div class="mb-6"> 
+      <div class="energy-bar mb-6"> 
+       <div class="absolute inset-0 flex"> 
+        <div class="flex-1 bg-blue-100"> 
+        </div> 
+        <div class="flex-1 bg-blue-50"> 
+        </div> 
+        <div class="flex-1 bg-gray-100"> 
+        </div> 
+        <div class="flex-1 bg-yellow-100"> 
+        </div> 
+        <div class="flex-1 bg-orange-100"> 
+        </div> 
+       </div> 
+       <div class="energy-marker" style="left: 70%"> 
+       </div> 
+      </div> 
+      <div class="flex justify-between text-xs text-gray-500"> 
+       <span> 寒 </span> 
+       <span> 凉 </span> 
+       <span> 平 </span> 
+       <span> 温 </span> 
+       <span> 热 </span> 
+      </div> 
+     </div> 
+     <div class="space-y-2"> 
+      <div class="flex justify-between"> 
+       <span class="text-gray-600"> 归经 </span> 
+       <span class="font-medium"> 脾胃经 </span> 
+      </div> 
+      <div class="flex justify-between"> 
+       <span class="text-gray-600"> 核心功效 </span> 
+       <span class="font-medium"> 健脾和胃，温中益气 </span> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] 5g7_扫描结果页面:食物属性分析卡 -- 包含能量属性条和食物归经、功效信息，能量条指针指向温性区域 --> 
+    <!-- [MODULE] 9h2_扫描结果页面:体质匹配度卡 --> 
+    <div class="bg-white rounded-xl shadow-sm p-5 mb-6"> 
+     <h3 class="text-lg font-semibold mb-4"> 与您的匹配度 </h3> 
+     <div class="flex flex-col items-center justify-center py-6"> 
+      <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4"> 
+       <i class="fas fa-check text-4xl text-primary"> </i> 
+      </div> 
+      <h4 class="text-2xl font-bold text-green-700 mb-3"> 非常适合! </h4> 
+      <p class="text-gray-600 text-center text-sm"> 根据您的 '平和·木' 体质，这道 温性 的粥品能够有效温暖脾胃，补充能量，特别适合在早餐时段食用。 </p> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] 9h2_扫描结果页面:体质匹配度卡 -- 包含绿色对勾图标、"非常适合!"文案和AI解读信息 --> 
+    <!-- [MODULE] 3j4_扫描结果页面:智能行动建议卡 --> 
+    <div class="bg-white rounded-xl shadow-sm p-5"> 
+     <h3 class="text-lg font-semibold mb-4"> 接下来您可以 </h3> 
+     <div class="space-y-3"> 
+      <button class="w-full bg-primary text-white rounded-lg py-3 px-4 text-center font-medium transition-all duration-300 hover:bg-primary/90" id="record-btn"> <i class="fas fa-utensils mr-2"> </i> 记录到今日饮食 </button> 
+      <a class="yt-a-defalut-link w-full btn-outline flex" custom-a="true" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=3&amp;pageType=app&amp;uuid=1975819050403495936&amp;appName=Wei Way AI" href="javascript:void(0);" is-add="true" is-page="true" onclick="ytCustomLinkNavigation()" style="display: inline; padding: 0px; border: 0px; box-shadow: none;" target="_top"> <button class="w-full btn-outline" data-selectorname="#similar-btn" id="similar-btn" style=""> <i class="fas fa-book-open mr-2"> </i> 查看类似食谱 </button> </a> 
+      <button class="w-full btn-text" id="learn-btn"> <i class="fas fa-question-circle mr-2"> </i> 学习更多 </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] 3j4_扫描结果页面:智能行动建议卡 -- 包含三个按钮：记录到今日饮食（填充按钮）、查看类似食谱（线框按钮）、学习更多（文字按钮） --> 
+   </div> 
+   <!-- [/MODULE] 8c2_扫描结果页面 -- 包含识别结果、食物属性分析、体质匹配度和智能行动建议 --> 
+   <!-- [MODULE] 7k9_全局导航:悬浮相机按钮 --> 
+   <div class="fixed bottom-6 right-6"> 
+    <button class="w-14 h-14 bg-primary rounded-full shadow-lg flex items-center justify-center text-white transition-transform duration-300 hover:scale-110" id="camera-btn"> <i class="fas fa-camera text-xl"> </i> </button> 
+   </div> 
+   <!-- [/MODULE] 7k9_全局导航:悬浮相机按钮 -- 右下角常驻的悬浮相机按钮，方便用户连续扫描 --> 
+  </div> 
+  <!-- [/MODULE] a7b_主内容区域 --> 
+  <!-- [MODULE] 9l0_学习更多弹层 --> 
+  <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden" id="learn-modal"> 
+   <div class="bg-white rounded-xl max-w-md w-full mx-4 max-h-[80vh] overflow-y-auto"> 
+    <div class="p-5 border-b"> 
+     <div class="flex justify-between items-center"> 
+      <h3 class="text-lg font-semibold"> 为什么温性食物对脾胃好？ </h3> 
+      <button class="p-2 rounded-full hover:bg-gray-100" id="close-modal"> <i class="fas fa-times text-gray-500"> </i> </button> 
+     </div> 
+    </div> 
+    <div class="p-5"> 
+     <p class="text-gray-700 mb-4"> 中医理论认为，脾胃是后天之本，气血生化之源。脾胃功能强健，则气血充足，身体康健。 </p> 
+     <p class="text-gray-700 mb-4"> 温性食物具有温暖脾胃的作用，能够促进脾胃的运化功能，帮助消化吸收，特别适合脾胃虚寒的人群。 </p> 
+     <p class="text-gray-700"> 小米南瓜粥中的小米味甘、咸，性凉，入肾、脾、胃经；南瓜性温，味甘，入脾、胃经。两者搭配，性质温和，能够健脾和胃，温中益气，是调理脾胃的理想选择。 </p> 
+    </div> 
+   </div> 
+  </div> 
+  <!-- [/MODULE] 9l0_学习更多弹层 -- 点击"学习更多"按钮后展示的弹层，解释为什么温性食物对脾胃好 --> 
+  <!-- [JSMOD] 4m1_页面交互逻辑 --> 
+  <script id="page-interactions">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 获取DOM元素
+  var backBtn = document.getElementById('back-btn');
+  var cameraBtn = document.getElementById('camera-btn');
+  var recordBtn = document.getElementById('record-btn');
+  var similarBtn = document.getElementById('similar-btn');
+  var learnBtn = document.getElementById('learn-btn');
+  var learnModal = document.getElementById('learn-modal');
+  var closeModal = document.getElementById('close-modal');
+  // 返回按钮点击事件
+  backBtn.addEventListener('click', function () {
+    // 在实际应用中，这里会导航回上一页
+    alert('返回上一页');
+  });
+  // 相机按钮点击事件
+  cameraBtn.addEventListener('click', function () {
+    // 在实际应用中，这里会打开相机进行新一轮扫描
+    alert('打开相机进行新的扫描');
+  });
+  // 记录到今日饮食按钮点击事件
+  recordBtn.addEventListener('click', function () {
+    // 显示记录成功的提示
+    var toast = document.createElement('div');
+    toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+    toast.textContent = '已成功记录到今日饮食';
+    document.body.appendChild(toast);
+
+    // 3秒后移除提示
+    setTimeout(function () {
+      toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+      setTimeout(function () {
+        document.body.removeChild(toast);
+      }, 300);
+    }, 3000);
+  });
+  // 查看类似食谱按钮点击事件
+  similarBtn.addEventListener('click', function () {
+    // 在实际应用中，这里会跳转到"我的计划"模块
+    alert('跳转到我的计划模块，展示更多健脾温胃的食谱');
+  });
+  // 学习更多按钮点击事件
+  learnBtn.addEventListener('click', function () {
+    learnModal.classList.remove('hidden');
+    // 防止背景滚动
+    document.body.style.overflow = 'hidden';
+  });
+  // 关闭弹层按钮点击事件
+  closeModal.addEventListener('click', function () {
+    learnModal.classList.add('hidden');
+    // 恢复背景滚动
+    document.body.style.overflow = '';
+  });
+  // 点击弹层外部关闭弹层
+  learnModal.addEventListener('click', function (e) {
+    if (e.target === learnModal) {
+      learnModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+  });
+});
+  </script> 
+  <!-- [/JSMOD] 4m1_页面交互逻辑 -- 包含页面所有交互功能：返回按钮、相机按钮、记录饮食按钮、查看类似食谱按钮、学习更多按钮及弹层的显示隐藏逻辑 -->   
+ </body>
+</html>

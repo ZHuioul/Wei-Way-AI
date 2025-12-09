@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>
+   健康日记 - 我的体质
+  </title> 
+  <script src="../javascript/reload.js">
+  </script> 
+  <script src="./1991698461891756032/resource_6400010000.js">
+  </script> 
+  <link href="./1991698461891756032/all.min.css" rel="stylesheet"> 
+  <script src="./1991698461891756032/echarts.min.js">
+  </script> 
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        secondary: '#9D8DF1',
+        accent: '#FF9F43',
+        background: '#FDFDFD',
+        card: '#FFFFFF',
+        text: '#1C1C1E',
+        textLight: '#8A8A8E'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        'card': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'button': '0 2px 8px rgba(106, 141, 115, 0.3)'
+      }
+    }
+  }
+};
+  </script> 
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+  </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-gradient-to-b from-background to-[#F5F5F7] text-text min-h-screen font-sans"> 
+  <!-- [MODULE] a1b_主内容区域 --> 
+  <div class="min-h-screen flex flex-col"> 
+   <!-- [MODULE] c3d_页面内容 --> 
+   <!-- [MODULE] e2f_顶部返回导航 --> 
+   <div class="bg-white shadow-sm py-3 px-4 flex items-center justify-between"> 
+    <a class="flex items-center text-primary" href="javascript:void(0);"> <i class="fas fa-arrow-left mr-2"> </i> <span class="font-medium"> 返回健康日记 </span> </a> 
+   </div> 
+   <!-- [/MODULE] e2f_顶部返回导航 -- 包含返回按钮和"返回健康日记"文字，点击可退回健康日记主页面 --> 
+   <div class="flex-1 overflow-y-auto pb-20"> 
+    <!-- [MODULE] e5f_页面标题区 --> 
+    <div class="px-4 pt-6 pb-4 flex justify-between items-center"> 
+     <div> 
+      <h1 class="text-[clamp(1.5rem,5vw,1.75rem)] font-semibold"> 我的体质 </h1> 
+      <p class="text-textLight text-sm mt-1"> 了解您的身体平衡状态 </p> 
+     </div> 
+     <div class="relative"> 
+      <button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-button transition-transform hover:scale-105"> <i class="fas fa-cog"> </i> </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] e5f_页面标题区 -- 包含页面标题"我的体质"和副标题"了解您的身体平衡状态"，右上角有设置图标 --> 
+    <!-- [MODULE] f6g_体质吉祥物区域 --> 
+    <div class="px-4 pb-6"> 
+     <div class="bg-card rounded-xl shadow-card p-6 text-center card-hover"> 
+      <div class="mb-4"> 
+       <img alt="平和木型体质吉祥物" class="w-40 h-40 mx-auto object-contain" src="./1991698461891756032/02f811396c0a1a4fcfaa2f02d6429546.png"> 
+      </div> 
+      <h2 class="text-2xl font-bold text-primary mb-2"> 平和 · 木 </h2> 
+      <p class="text-textLight text-base"> 稳重、坚韧、富有生命力 </p> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] f6g_体质吉祥物区域 -- 显示体质吉祥物插画，主标题"平和 · 木"，副标题"稳重、坚韧、富有生命力" --> 
+    <!-- [MODULE] i3j_星座分析卡片 --> 
+    <div class="px-4 pb-4"> 
+     <div class="bg-card rounded-xl shadow-card p-5 card-hover"> 
+      <h2 class="text-lg font-semibold mb-4 flex items-center"> <i class="fas fa-star text-accent mr-2"></i> 星座健康运势 </h2> 
+      <div class="flex items-start mb-4"> 
+       <div class="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 mr-4"> 
+        <img src="./1991698461891756032/148e8dc672400f65a33d07deecdc9994.png" alt="双子座" class="w-full h-full object-cover"> 
+       </div> 
+       <div> 
+        <div class="flex items-center mb-1"> 
+         <span class="font-medium">双子座</span> 
+         <span class="ml-2 px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-xs">今日运势</span> 
+        </div> 
+        <p class="text-textLight text-sm">2023年6月15日 · 健康指数: 85分</p> 
+       </div> 
+      </div> 
+      <div class="mb-4"> 
+       <p class="text-sm mb-2">今日健康重点:</p> 
+       <p class="text-sm text-textLight mb-3">注意颈椎疲劳，适当进行颈部放松运动。饮食宜清淡，多摄入富含维生素的蔬果。</p> 
+       <div class="flex justify-between items-center text-primary text-sm cursor-pointer" id="fortune-details-toggle"> 
+        <span>查看详细运势</span> 
+        <i class="fas fa-chevron-down transition-transform duration-300" id="toggle-icon"></i> 
+       </div> 
+      </div> 
+      <div class="hidden bg-blue-50 rounded-lg p-3 text-sm text-textLight" id="fortune-details"> 
+       <p class="mb-2"><i class="fas fa-bed mr-2 text-blue-500"></i>睡眠: 保证7-8小时睡眠，睡前避免使用电子设备</p> 
+       <p class="mb-2"><i class="fas fa-utensils mr-2 text-blue-500"></i>饮食: 推荐食用菠菜、蓝莓等抗氧化食物</p> 
+       <p class="mb-2"><i class="fas fa-running mr-2 text-blue-500"></i>运动: 适合30分钟有氧运动，如快走或瑜伽</p> 
+       <p><i class="fas fa-heart mr-2 text-blue-500"></i>情绪: 注意压力管理，可尝试冥想放松</p> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] i3j_星座分析卡片 -- 包含星座信息、今日健康运势概览和详细运势，点击"查看详细运势"可展开/收起详细内容 --> 
+    <!-- [MODULE] g7h_先天体质卡片 --> 
+    <div class="px-4 pb-4"> 
+     <div class="bg-card rounded-xl shadow-card p-5 card-hover"> 
+      <h2 class="text-lg font-semibold mb-4"> 先天体质分析 </h2> 
+      <div class="h-64 mb-6" id="radar-chart"> 
+       <!-- 五边形雷达图将在这里渲染 --> 
+      </div> 
+      <div class="flex flex-wrap gap-2 justify-center"> 
+       <span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs"> 脾胃功能强劲 </span> 
+       <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs"> 秋季需注意皮肤保湿 </span> 
+       <span class="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-xs"> 木气平和 </span> 
+       <span class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-xs"> 代谢功能良好 </span> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] g7h_先天体质卡片 -- 包含先天体质分析标题，五边形雷达图展示消化(土)、代谢(火)、循环(水)、免疫(金)、恢复(木)五个维度，图表下方用标签云显示关键洞察 --> 
+   </div> 
+   <!-- [/MODULE] c3d_页面内容 --> 
+   <!-- [MODULE] q4r_底部导航栏 --> 
+   <div class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-10"> 
+    <div class="grid grid-cols-3 h-16"> 
+     <!-- 扫描 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-camera text-lg"> </i> <span class="text-xs mt-1"> 扫描 </span> </a> 
+     <!-- 日记 --> 
+     <a class="flex flex-col items-center justify-center text-primary" href="javascript:void(0);"> <i class="fas fa-book-open text-lg"> </i> <span class="text-xs mt-1 font-medium"> 日记 </span> </a> 
+     <!-- 我的 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-user text-lg"> </i> <span class="text-xs mt-1"> 我的 </span> </a> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] q4r_底部导航栏 -- 包含扫描、日记、我的三个导航项，当前"日记"标签处于高亮选中状态 --> 
+   <!-- [MODULE] r7s_行动按钮 --> 
+   <div class="fixed bottom-20 left-0 right-0 px-4 z-5"> 
+    <button class="w-full py-3 bg-accent text-white rounded-xl text-base font-semibold shadow-lg transition-transform hover:scale-[1.02]" id="guide-btn"> 查看我的个性化指南 </button> 
+   </div> 
+   <!-- [/MODULE] r7s_行动按钮 -- 页面底部固定悬浮按钮"查看我的个性化指南"，点击后跳转至"计划"模块 --> 
+   <!-- [MODULE] s8t_问卷弹窗 --> 
+   <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden" id="questionnaire-modal"> 
+    <div class="bg-card rounded-xl shadow-xl w-full max-w-md mx-4 max-h-[80vh] overflow-y-auto"> 
+     <div class="p-5 border-b"> 
+      <div class="flex justify-between items-center"> 
+       <h3 class="text-lg font-semibold"> 更新我的状态 </h3> 
+       <button class="text-textLight hover:text-text" id="close-modal"> <i class="fas fa-times"> </i> </button> 
+      </div> 
+      <p class="text-textLight text-sm mt-1"> 请回答以下问题，帮助我们了解您当前的状态 </p> 
+     </div> 
+     <div class="p-5 space-y-4" id="question-container"> 
+      <!-- 问题将通过JS动态加载 --> 
+     </div> 
+     <div class="p-5 border-t flex justify-between"> 
+      <button class="px-4 py-2 border border-gray-300 rounded-lg text-textLight disabled:opacity-50 disabled:cursor-not-allowed" disabled id="prev-btn"> 上一题 </button> 
+      <button class="px-4 py-2 bg-primary text-white rounded-lg" id="next-btn"> 下一题 </button> 
+     </div> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] s8t_问卷弹窗 -- 10问快速问卷弹窗，包含问题导航和提交按钮 --> 
+  </div> 
+  <!-- [/MODULE] a1b_主内容区域 --> 
+  <!-- [JSMOD] t9u_体质雷达图 --> 
+  <script id="radar-chart-script">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 初始化雷达图
+  var radarChartDom = document.getElementById('radar-chart');
+  var radarChart = echarts.init(radarChartDom);
+  var radarOption = {
+    tooltip: {
+      trigger: 'item'
+    },
+    legend: {
+      show: false
+    },
+    radar: {
+      indicator: [{
+        name: '消化(土)',
+        max: 100
+      }, {
+        name: '代谢(火)',
+        max: 100
+      }, {
+        name: '循环(水)',
+        max: 100
+      }, {
+        name: '免疫(金)',
+        max: 100
+      }, {
+        name: '恢复(木)',
+        max: 100
+      }],
+      radius: '80%',
+      name: {
+        fontSize: 12,
+        color: '#1C1C1E'
+      },
+      splitArea: {
+        areaStyle: {
+          color: ['rgba(255,255,255)', 'rgba(247,248,250)', 'rgba(235,236,240)']
+        }
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#e5e7eb'
+        }
+      }
+    },
+    series: [{
+      name: '体质分析',
+      type: 'radar',
+      data: [{
+        value: [85, 75, 70, 80, 90],
+        name: '您的体质',
+        lineStyle: {
+          width: 2,
+          color: '#6A8D73'
+        },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: 'rgba(106, 141, 115, 0.4)'
+          }, {
+            offset: 1,
+            color: 'rgba(106, 141, 115, 0.1)'
+          }])
+        },
+        itemStyle: {
+          color: '#6A8D73'
+        }
+      }]
+    }]
+  };
+  radarChart.setOption(radarOption);
+
+  // 监听窗口大小变化，调整图表大小
+  window.addEventListener('resize', function () {
+    radarChart.resize();
+  });
+});
+  </script> 
+  <!-- [/JSMOD] t9u_体质雷达图 --> 
+  <!-- [JSMOD] k4l_星座运势交互 --> 
+  <script id="zodiac-script">
+   document.addEventListener('DOMContentLoaded', function () {
+     // 星座运势详情展开/收起功能
+     const toggleButton = document.getElementById('fortune-details-toggle');
+     const detailsPanel = document.getElementById('fortune-details');
+     const toggleIcon = document.getElementById('toggle-icon');
+     
+     if (toggleButton && detailsPanel && toggleIcon) {
+       toggleButton.addEventListener('click', function() {
+         detailsPanel.classList.toggle('hidden');
+         toggleIcon.classList.toggle('rotate-180');
+         
+         // 切换按钮文字
+         const textSpan = toggleButton.querySelector('span');
+         if (detailsPanel.classList.contains('hidden')) {
+           textSpan.textContent = '查看详细运势';
+         } else {
+           textSpan.textContent = '收起详细运势';
+         }
+       });
+     }
+   });
+  </script> 
+  <!-- [/JSMOD] k4l_星座运势交互 -- 实现星座运势详情的展开和收起功能，点击"查看详细运势"按钮可切换显示状态 --> 
+  <!-- [JSMOD] v1w_问卷交互 --> 
+  <script id="questionnaire-script">
+   function _readOnlyError(name) {
+  throw new TypeError("\"" + name + "\" is read-only");
+}
+document.addEventListener('DOMContentLoaded', function () {
+  // 问卷问题数据
+  var questions = [{
+    id: 1,
+    text: '您今天的精神状态如何？',
+    options: ['非常好', '良好', '一般', '较差', '很差']
+  }, {
+    id: 2,
+    text: '您昨晚的睡眠质量如何？',
+    options: ['很好', '较好', '一般', '较差', '很差']
+  }, {
+    id: 3,
+    text: '您今天的食欲如何？',
+    options: ['很好', '较好', '一般', '较差', '很差']
+  }, {
+    id: 4,
+    text: '您今天是否感到疲劳？',
+    options: ['完全没有', '轻微', '中等', '较严重', '非常严重']
+  }, {
+    id: 5,
+    text: '您今天的情绪状态如何？',
+    options: ['非常愉快', '愉快', '平静', '烦躁', '沮丧']
+  }, {
+    id: 6,
+    text: '您今天的消化情况如何？',
+    options: ['很好', '较好', '一般', '较差', '很差']
+  }, {
+    id: 7,
+    text: '您今天的体力如何？',
+    options: ['充沛', '良好', '一般', '不足', '严重不足']
+  }, {
+    id: 8,
+    text: '您今天是否感到口干舌燥？',
+    options: ['完全没有', '轻微', '中等', '较严重', '非常严重']
+  }, {
+    id: 9,
+    text: '您今天的皮肤状态如何？',
+    options: ['很好', '较好', '一般', '较差', '很差']
+  }, {
+    id: 10,
+    text: '您今天是否有运动？',
+    options: ['没有', '轻度(30分钟内)', '中度(30-60分钟)', '重度(60-90分钟)', '高强度(90分钟以上)']
+  }];
+
+  // 获取DOM元素
+  var modal = document.getElementById('questionnaire-modal');
+  var updateBtn = document.getElementById('update-status-btn');
+  var closeBtn = document.getElementById('close-modal');
+  var questionContainer = document.getElementById('question-container');
+  var prevBtn = document.getElementById('prev-btn');
+  var nextBtn = document.getElementById('next-btn');
+  var guideBtn = document.getElementById('guide-btn');
+  var currentQuestion = 0;
+  var answers = {};
+
+  // 打开弹窗
+  updateBtn.addEventListener('click', function () {
+    modal.classList.remove('hidden');
+    renderQuestion(currentQuestion);
+  });
+
+  // 关闭弹窗
+  closeBtn.addEventListener('click', function () {
+    modal.classList.add('hidden');
+    resetQuestionnaire();
+  });
+
+  // 点击模态框外部关闭
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) {
+      modal.classList.add('hidden');
+      resetQuestionnaire();
+    }
+  });
+
+  // 上一题
+  prevBtn.addEventListener('click', function () {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      renderQuestion(currentQuestion);
+      updateNavButtons();
+    }
+  });
+
+  // 下一题/提交
+  nextBtn.addEventListener('click', function () {
+    // 获取当前选中的选项
+    var selectedOption = document.querySelector('input[name="question"]:checked');
+    if (!selectedOption) {
+      alert('请选择一个选项');
+      return;
+    }
+
+    // 保存答案
+    answers[questions[currentQuestion].id] = selectedOption.value;
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      renderQuestion(currentQuestion);
+      updateNavButtons();
+    } else {
+      // 提交问卷
+      submitQuestionnaire();
+    }
+  });
+
+  // 查看个性化指南
+  guideBtn.addEventListener('click', function () {
+    alert('跳转到个性化指南页面');
+  });
+
+  // 渲染问题
+  function renderQuestion(index) {
+    var question = questions[index];
+    questionContainer.innerHTML = "<div class=\"mb-2\">\n                        <span class=\"text-xs text-textLight\">\u95EE\u9898".concat(index + 1, "/").concat(questions.length, "</span>\n                    </div>\n                    <h4 class=\"text-base font-medium mb-4\">").concat(question.text, "</h4>\n                    <div class=\"space-y-3\">").concat(question.options.map(function (option, i) {
+      return "<label class=\"flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer\">\n                                <input type=\"radio\" name=\"question\" value=\"".concat(i, "\" class=\"w-4 h-4 text-primary focus:ring-primary\"").concat(answers[question.id] == i ? 'checked' : '', ">\n                                <span class=\"ml-3\">").concat(option, "</span>\n                            </label>");
+    }).join(''), "</div>");
+
+    // 滚动到顶部
+    questionContainer.scrollTop = 0;
+  }
+
+  // 更新导航按钮状态
+  function updateNavButtons() {
+    prevBtn.disabled = currentQuestion === 0;
+    if (currentQuestion === questions.length - 1) {
+      nextBtn.textContent = '提交';
+      nextBtn.classList.remove('bg-primary');
+      nextBtn.classList.add('bg-accent');
+    } else {
+      nextBtn.textContent = '下一题';
+      nextBtn.classList.remove('bg-accent');
+      nextBtn.classList.add('bg-primary');
+    }
+  }
+
+  // 提交问卷
+  function submitQuestionnaire() {
+    // 在实际应用中，这里会发送答案到服务器
+    console.log('问卷答案:', answers);
+
+    // 显示提交成功消息
+    questionContainer.innerHTML = "<div class=\"text-center py-8\">\n                        <div class=\"w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4\">\n                            <i class=\"fas fa-check text-green-500 text-2xl\"></i>\n                        </div>\n                        <h4 class=\"text-lg font-semibold mb-2\">\u63D0\u4EA4\u6210\u529F\uFF01</h4>\n                        <p class=\"text-textLight mb-6\">\u611F\u8C22\u60A8\u66F4\u65B0\u72B6\u6001\uFF0C\u6211\u4EEC\u5DF2\u66F4\u65B0\u60A8\u7684\u4F53\u8D28\u8BC4\u5206\u3002</p>\n                        <div class=\"bg-green-50 p-3 rounded-lg inline-block\">\n                            <p class=\"text-green-700 font-medium\">\u60A8\u5F53\u524D\u7684\u4F53\u8D28\u5E73\u8861\u5206: 82</p>\n                            <p class=\"text-xs text-green-600\">\u8F83\u4E0A\u6B21\u63D0\u53472\u5206</p>\n                        </div>\n                    </div>";
+
+    // 隐藏导航按钮
+    prevBtn.classList.add('hidden');
+    nextBtn.textContent = '完成';
+    nextBtn.classList.remove('bg-accent');
+    nextBtn.classList.add('bg-primary');
+
+    // 重新绑定完成按钮事件
+    nextBtn.onclick = function () {
+      modal.classList.add('hidden');
+      resetQuestionnaire();
+      // 这里可以添加更新图表的逻辑
+    };
+  }
+
+  // 重置问卷状态
+  function resetQuestionnaire() {
+    currentQuestion = 0;
+    ({}), _readOnlyError("answers");
+    prevBtn.classList.remove('hidden');
+    updateNavButtons();
+  }
+
+  // 初始化导航按钮状态
+  updateNavButtons();
+});
+  </script> 
+  <!-- [/JSMOD] v1w_问卷交互 --> 
+  <!-- [JSMOD] w2x_导航栏交互 --> 
+  <script id="navigation-interaction">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有导航项
+  var navItems = document.querySelectorAll('.q4r_底部导航栏 a');
+
+  // 为每个导航项添加点击事件
+  navItems.forEach(function (item, index) {
+    item.addEventListener('click', function () {
+      // 移除所有导航项的选中状态
+      navItems.forEach(function (nav) {
+        nav.classList.remove('text-primary');
+        nav.classList.add('text-textLight');
+      });
+
+      // 设置当前导航项为选中状态
+      item.classList.remove('text-textLight');
+      item.classList.add('text-primary');
+
+      // 导航项对应的页面
+      var pages = ['今日概览', '健康日记', '我的计划', '我的成长'];
+      console.log("切换到" + pages[index] + "页面");
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] w2x_导航栏交互 -->   
+ </body>
+</html>

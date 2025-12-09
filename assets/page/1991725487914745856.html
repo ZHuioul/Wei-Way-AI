@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>
+   为您推荐 - 个性化食谱
+  </title> 
+  <script src="../javascript/reload.js">
+  </script> 
+  <script src="./1991725487914745856/resource_2401210000.js">
+  </script> 
+  <link href="./1991725487914745856/all.min.css" rel="stylesheet"> 
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        secondary: '#F5F5F5',
+        accent: '#FF6B6B',
+        neutral: '#333333',
+        'neutral-light': '#666666',
+        'neutral-lighter': '#999999'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      spacing: {
+        '128': '32rem'
+      },
+      boxShadow: {
+        'card': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'card-hover': '0 8px 24px rgba(0, 0, 0, 0.1)'
+      }
+    }
+  }
+};
+  </script> 
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .match-bar {
+                height: 4px;
+                border-radius: 2px;
+                background: linear-gradient(90deg, #FF6B6B 0%, #6A8D73 100%);
+            }
+        }
+  </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-gradient-to-b from-[#FDFDFD] to-[#F5F5F7] font-sans text-[#1C1C1E]"> 
+  <!-- [MODULE] a7b_主内容区域 --> 
+  <main class="container mx-auto px-4 py-6 pb-24 max-w-3xl"> 
+   <!-- [MODULE] x3f_为您推荐页面 --> 
+   <div class="space-y-6" id="recommendation-page"> 
+    <!-- [MODULE] 9d2_为您推荐页面:页面标题 --> 
+    <div class="space-y-2"> 
+     <div class="flex items-center justify-between"> 
+      <a class="text-neutral-light hover:text-primary transition-colors" href="javascript:void(0);"> <i class="fas fa-arrow-left mr-2"> </i> </a> 
+      <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-neutral"> 为您推荐 </h1> 
+      <div class="w-8"> 
+      </div> 
+      <!-- 占位元素，保持标题居中 --> 
+     </div> 
+     <p class="text-neutral-light"> 基于您的 <span class="text-primary font-medium"> 平和 · 木 </span> 体质与 <span class="text-primary font-medium"> 春季 </span> 气候精心搭配 </p> 
+    </div> 
+    <!-- [/MODULE] 9d2_为您推荐页面:页面标题 -- 包含页面主标题和推荐逻辑说明文字 --> 
+    <!-- [MODULE] 7g4_为您推荐页面:智能筛选与排序栏 --> 
+    <div class="relative"> 
+     <div class="flex space-x-3 overflow-x-auto pb-2 scrollbar-hide"> 
+      <button class="whitespace-nowrap px-4 py-2 bg-primary text-white rounded-full text-sm font-medium flex items-center"> <span class="mr-1"> 💚 </span> 全部 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> 🌞 </span> 早餐 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> ☀️ </span> 午餐 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> 🌙 </span> 晚餐 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> 🍵 </span> 汤羹 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> 🔥 </span> 温性食材 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> 💤 </span> 助眠 </button> 
+      <button class="whitespace-nowrap px-4 py-2 bg-white text-neutral-light rounded-full text-sm font-medium flex items-center hover:bg-secondary transition-colors"> <span class="mr-1"> ⚖️ </span> 轻食 </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] 7g4_为您推荐页面:智能筛选与排序栏 -- 包含全部、早餐、午餐、晚餐、汤羹、温性食材、助眠、轻食等筛选标签按钮 --> 
+    <!-- [MODULE] 2f8_为您推荐页面:食谱列表 --> 
+    <div class="space-y-6"> 
+     <!-- [MODULE] 5h7_为您推荐页面:食谱卡片1 --> 
+     <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+      <div class="relative"> 
+       <img alt="南瓜小米暖胃粥" class="w-full h-48 object-cover" src="./1991725487914745856/80daad412ea928d24b0a497d80778b96.png"> 
+       <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium px-2 py-1 rounded-full flex items-center"> 
+        <span class="mr-1"> 🤖 </span> AI匹配 
+       </div> 
+      </div> 
+      <div class="px-5 py-4 space-y-4"> 
+       <div class="space-y-2"> 
+        <div class="flex justify-between items-center"> 
+         <h3 class="font-bold text-lg"> 南瓜小米暖胃粥 </h3> 
+         <span class="text-xs font-medium text-neutral-lighter"> 90% 匹配 </span> 
+        </div> 
+        <div class="match-bar w-full" style="width: 90%"> 
+        </div> 
+       </div> 
+       <div class="flex flex-wrap gap-2"> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 温性 </span> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 健脾和胃 </span> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 15分钟 </span> 
+       </div> 
+       <div class="border-t border-gray-100 pt-3"> 
+        <button class="why-suitable-btn w-full flex justify-between items-center text-sm font-medium text-primary" data-target="explanation-1"> <span> 为什么适合我？ </span> <i class="fas fa-chevron-down transition-transform duration-300"> </i> </button> 
+        <div class="hidden mt-3 text-sm text-neutral-light leading-relaxed" id="explanation-1">
+          您的体质在春季需要呵护脾胃。这道粥品性质温和，南瓜的甘甜能补中益气，小米易于消化，能为您的一天提供稳定的能量，避免肝气过旺。 
+        </div> 
+       </div> 
+       <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"> 查看食谱 </button> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] 5h7_为您推荐页面:食谱卡片1 -- 包含南瓜小米暖胃粥的图片、AI匹配标识、90%匹配度指示条、温性/健脾和胃/15分钟标签、为什么适合我展开按钮和查看食谱按钮 --> 
+     <!-- [MODULE] 6j9_为您推荐页面:食谱卡片2 --> 
+     <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+      <div class="relative"> 
+       <img alt="蒜蓉炒菠菜" class="w-full h-48 object-cover" src="./1991725487914745856/e701c1da1278bd35a98076f9e46277a6.png"> 
+       <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium px-2 py-1 rounded-full flex items-center"> 
+        <span class="mr-1"> 🤖 </span> AI匹配 
+       </div> 
+      </div> 
+      <div class="px-5 py-4 space-y-4"> 
+       <div class="space-y-2"> 
+        <div class="flex justify-between items-center"> 
+         <h3 class="font-bold text-lg"> 蒜蓉炒菠菜 </h3> 
+         <span class="text-xs font-medium text-neutral-lighter"> 85% 匹配 </span> 
+        </div> 
+        <div class="match-bar w-full" style="width: 85%"> 
+        </div> 
+       </div> 
+       <div class="flex flex-wrap gap-2"> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 平性 </span> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 滋阴润燥 </span> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 10分钟 </span> 
+       </div> 
+       <div class="border-t border-gray-100 pt-3"> 
+        <button class="why-suitable-btn w-full flex justify-between items-center text-sm font-medium text-primary" data-target="explanation-2"> <span> 为什么适合我？ </span> <i class="fas fa-chevron-down transition-transform duration-300"> </i> </button> 
+        <div class="hidden mt-3 text-sm text-neutral-light leading-relaxed" id="explanation-2">
+          菠菜富含铁质和膳食纤维，能滋阴润燥，适合春季木型体质。蒜蓉的温热性质有助于提升脾胃功能，促进消化吸收，为身体提供必要的营养支持。 
+        </div> 
+       </div> 
+       <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"> 查看食谱 </button> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] 6j9_为您推荐页面:食谱卡片2 -- 包含蒜蓉炒菠菜的图片、AI匹配标识、85%匹配度指示条、平性/滋阴润燥/10分钟标签、为什么适合我展开按钮和查看食谱按钮 --> 
+     <!-- [MODULE] 8k3_为您推荐页面:食谱卡片3 --> 
+     <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+      <div class="relative"> 
+       <img alt="姜葱焖鸡" class="w-full h-48 object-cover" src="./1991725487914745856/b87cd8281a5bc1046b8a3b71d3c14bb3.png"> 
+       <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium px-2 py-1 rounded-full flex items-center"> 
+        <span class="mr-1"> 🤖 </span> AI匹配 
+       </div> 
+      </div> 
+      <div class="px-5 py-4 space-y-4"> 
+       <div class="space-y-2"> 
+        <div class="flex justify-between items-center"> 
+         <h3 class="font-bold text-lg"> 姜葱焖鸡 </h3> 
+         <span class="text-xs font-medium text-neutral-lighter"> 88% 匹配 </span> 
+        </div> 
+        <div class="match-bar w-full" style="width: 88%"> 
+        </div> 
+       </div> 
+       <div class="flex flex-wrap gap-2"> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 温性 </span> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 益气补虚 </span> 
+        <span class="text-xs bg-secondary text-neutral-light px-2 py-1 rounded-full"> 30分钟 </span> 
+       </div> 
+       <div class="border-t border-gray-100 pt-3"> 
+        <button class="why-suitable-btn w-full flex justify-between items-center text-sm font-medium text-primary" data-target="explanation-3"> <span> 为什么适合我？ </span> <i class="fas fa-chevron-down transition-transform duration-300"> </i> </button> 
+        <div class="hidden mt-3 text-sm text-neutral-light leading-relaxed" id="explanation-3">
+          鸡肉性平味甘，能益气补虚，适合平和体质。姜葱的温热特性有助于驱散春寒湿气，增强身体抵抗力，同时促进气血运行，符合春季养生原则。 
+        </div> 
+       </div> 
+       <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"> 查看食谱 </button> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] 8k3_为您推荐页面:食谱卡片3 -- 包含姜葱焖鸡的图片、AI匹配标识、88%匹配度指示条、温性/益气补虚/30分钟标签、为什么适合我展开按钮和查看食谱按钮 --> 
+    </div> 
+    <!-- [/MODULE] 2f8_为您推荐页面:食谱列表 -- 包含多个食谱卡片，每个卡片展示食谱图片、匹配度、标签和操作按钮 --> 
+    <!-- [MODULE] 2d9_为您推荐页面:食谱列表 --> 
+    <div class="space-y-6 mt-4"> 
+     <!-- 全部食谱 --> 
+     <div id="all-recipes" class="space-y-6"> 
+      <!-- 南瓜小米暖胃粥 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/a88e2158c337846ee9ee42a05f8ef211.png" alt="南瓜小米暖胃粥" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">90%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[90%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">南瓜小米暖胃粥</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">温性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">健脾和胃</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">15分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-1"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-1" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           您的体质在春季需要呵护脾胃。这道粥品性质温和，南瓜的甘甜能补中益气，小米易于消化，能为您的一天提供稳定的能量，避免肝气过旺。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+      <!-- 山药排骨汤 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/20aca62b4683974e918a017036757b58.png" alt="山药排骨汤" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">85%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[85%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">山药排骨汤</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">温性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">补肾益精</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">45分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-2"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-2" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           春季肝气旺盛，山药排骨汤能健脾益肾，调和脾胃功能。山药含有丰富的黏液蛋白，有助于保护胃黏膜，排骨提供优质蛋白质，增强体质。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 早餐食谱 --> 
+     <div id="breakfast-recipes" class="space-y-6 hidden"> 
+      <!-- 燕麦水果早餐碗 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/5240a45e609cfeab0240ba27228bca64.png" alt="燕麦水果早餐碗" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">88%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[88%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">燕麦水果早餐碗</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">平性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">润肠通便</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">10分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-3"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-3" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           燕麦富含膳食纤维，能促进肠道蠕动，搭配应季水果提供丰富维生素，适合春季养肝明目。平和体质在春季早餐宜清淡营养，此餐能提供持久能量。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 午餐食谱 --> 
+     <div id="lunch-recipes" class="space-y-6 hidden"> 
+      <!-- 清蒸鲈鱼 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/4ac1a2e7302ebc6524e3b45c6e201d9c.png" alt="清蒸鲈鱼" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">92%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[92%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">清蒸鲈鱼</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">平性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">补肝肾</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">25分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-4"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-4" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           鲈鱼性平味甘，能补益肝肾，春季食用有助于调节肝气。清蒸做法保留营养，适合平和体质午餐食用，搭配蔬菜能平衡膳食，提供全面营养。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 晚餐食谱 --> 
+     <div id="dinner-recipes" class="space-y-6 hidden"> 
+      <!-- 蔬菜豆腐汤面 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/6e3dd231afa958e2fb3e91c14da6b6e2.png" alt="蔬菜豆腐汤面" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">86%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[86%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">蔬菜豆腐汤面</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">凉性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">清热解毒</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">20分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-5"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-5" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           晚餐宜清淡易消化，蔬菜豆腐汤面低脂健康，豆腐富含植物蛋白，蔬菜提供膳食纤维，有助于夜间肠胃休息。平和体质春季晚餐食用可避免积食，保持睡眠质量。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 汤羹食谱 --> 
+     <div id="soup-recipes" class="space-y-6 hidden"> 
+      <!-- 玉米胡萝卜排骨汤 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/3c36a8e148878716180c8d0a4bec3630.png" alt="玉米胡萝卜排骨汤" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">89%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[89%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">玉米胡萝卜排骨汤</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">温性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">健脾开胃</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">60分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-6"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-6" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           玉米和胡萝卜富含维生素，搭配排骨炖煮成汤，口感清甜，能健脾开胃。春季饮用可补充水分，调和脾胃，适合平和体质日常调理。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 温性食材食谱 --> 
+     <div id="warm-food-recipes" class="space-y-6 hidden"> 
+      <!-- 姜母鸭 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/293d73486d9d0fcd6803149d77f979f2.png" alt="姜母鸭" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">91%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[91%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">姜母鸭</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">温性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">驱寒暖身</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">90分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-7"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-7" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           姜母鸭性温，鸭肉滋阴补虚，生姜驱寒暖身，适合春季乍暖还寒时食用。平和体质适量食用可增强免疫力，预防春寒感冒。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 助眠食谱 --> 
+     <div id="sleep-recipes" class="space-y-6 hidden"> 
+      <!-- 莲子百合粥 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/6956aeb83b85600e3ae77f80f3caf208.png" alt="莲子百合粥" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">93%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[93%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">莲子百合粥</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">平性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">安神助眠</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">30分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-8"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-8" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           莲子和百合均有安神养心之效，能缓解春季肝火旺盛引起的失眠。平和体质晚餐食用可改善睡眠质量，为次日提供充足精力。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 轻食食谱 --> 
+     <div id="light-food-recipes" class="space-y-6 hidden"> 
+      <!-- 藜麦蔬菜沙拉 --> 
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"> 
+       <div class="relative"> 
+        <img src="./1991725487914745856/4f0b29863e9609b6c8e33e53922c7175.png" alt="藜麦蔬菜沙拉" class="w-full h-48 object-cover"> 
+        <div class="absolute top-3 left-3 bg-white/90 text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center"> 
+         <i class="fas fa-robot mr-1"></i> AI匹配 
+        </div> 
+       </div> 
+       <div class="px-5 py-4"> 
+        <div class="mb-3"> 
+         <div class="flex justify-between items-center mb-1"> 
+          <span class="text-sm text-neutral-lighter">匹配度</span> 
+          <span class="text-sm font-medium text-primary">87%</span> 
+         </div> 
+         <div class="match-bar relative"> 
+          <div class="absolute top-0 left-[87%] w-3 h-3 bg-white border-2 border-primary rounded-full -mt-1/2 transform -translate-x-1/2"></div> 
+         </div> 
+        </div> 
+        <h3 class="text-lg font-bold text-neutral mb-2">藜麦蔬菜沙拉</h3> 
+        <div class="flex flex-wrap gap-2 mb-4"> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">凉性</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">低脂高纤</span> 
+         <span class="px-2 py-1 bg-secondary text-neutral-light text-xs rounded-full">15分钟</span> 
+        </div> 
+        <div class="mb-4"> 
+         <button class="why-suitable-btn flex items-center text-primary text-sm font-medium" data-target="reason-9"> <span>为什么适合我？</span> <i class="fas fa-chevron-down ml-1 transition-transform duration-300"></i> </button> 
+         <div id="reason-9" class="why-suitable-content hidden mt-2 text-sm text-neutral-light leading-relaxed">
+           藜麦富含优质植物蛋白，搭配多种新鲜蔬菜，低脂高纤维，适合春季轻食调理。平和体质食用可促进新陈代谢，保持身体轻盈。 
+         </div> 
+        </div> 
+        <div class="flex"> 
+         <button class="w-full bg-primary text-white py-3 rounded-lg font-medium flex items-center justify-center"> <i class="fas fa-utensils mr-2"></i> 查看食谱 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] 2d9_为您推荐页面:食谱列表 -- 包含全部、早餐、午餐、晚餐等不同类别的食谱卡片，每个类别包含对应的食谱内容 --> 
+   </div> 
+   <!-- [/MODULE] x3f_为您推荐页面 -- 包含页面标题、筛选栏和食谱列表 --> 
+  </main> 
+  <!-- [MODULE] 9x7_底部导航栏 --> 
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 py-3 px-6 z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]"> 
+   <div class="flex justify-around items-center"> 
+    <!-- 扫描导航项 --> 
+    <a class="flex flex-col items-center text-neutral-lighter" href="javascript:void(0);"> <i class="fas fa-camera text-xl mb-1"> </i> <span class="text-xs font-medium"> 扫描 </span> </a> 
+    <!-- 日记导航项 - 当前选中 --> 
+    <a class="flex flex-col items-center text-primary" href="javascript:void(0);"> <i class="fas fa-book text-xl mb-1"> </i> <span class="text-xs font-medium"> 日记 </span> </a> 
+    <!-- 我的导航项 --> 
+    <a class="flex flex-col items-center text-neutral-lighter" href="javascript:void(0);"> <i class="fas fa-user text-xl mb-1"> </i> <span class="text-xs font-medium"> 我的 </span> </a> 
+   </div> 
+  </nav> 
+  <!-- [/MODULE] 9x7_底部导航栏 -- 包含扫描、日记、我的三个导航标签，日记为当前选中状态 --> 
+  <!-- [/MODULE] a7b_主内容区域 -- 包含为您推荐页面的完整内容 --> 
+  <!-- [JSMOD] d4j_为什么适合我展开功能 --> 
+  <script id="why-suitable-script">
+   document.addEventListener('DOMContentLoaded', function () {
+  var whyButtons = document.querySelectorAll('.why-suitable-btn');
+  whyButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var targetId = button.getAttribute('data-target');
+      var explanationDiv = document.getElementById(targetId);
+      var icon = button.querySelector('i');
+      if (explanationDiv.classList.contains('hidden')) {
+        explanationDiv.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        explanationDiv.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] d4j_为什么适合我展开功能 -- 实现点击"为什么适合我？"按钮展开/收起解释文本的交互功能 --> 
+  <!-- [JSMOD] e6p_筛选标签切换功能 --> 
+  <script id="filter-tabs-script">
+   document.addEventListener('DOMContentLoaded', function () {
+  var filterButtons = document.querySelectorAll('#recommendation-page .flex.space-x-3 button');
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      // 移除所有按钮的选中状态
+      filterButtons.forEach(function (btn) {
+        btn.classList.remove('bg-primary', 'text-white');
+        btn.classList.add('bg-white', 'text-neutral-light');
+      });
+      // 设置当前按钮为选中状态
+      button.classList.remove('bg-white', 'text-neutral-light');
+      button.classList.add('bg-primary', 'text-white');
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] e6p_筛选标签切换功能 -- 实现筛选标签按钮的选中状态切换功能 -->  
+  <!-- [JSMOD] f3c_食谱分类切换功能 --> 
+  <script id="recipe-category-switch">
+    document.addEventListener('DOMContentLoaded', function() {
+      // 标签与食谱容器的映射关系
+      const categoryMap = {
+        '全部': 'all-recipes',
+        '早餐': 'breakfast-recipes',
+        '午餐': 'lunch-recipes',
+        '晚餐': 'dinner-recipes',
+        '汤羹': 'soup-recipes',
+        '温性食材': 'warm-food-recipes',
+        '助眠': 'sleep-recipes',
+        '轻食': 'light-food-recipes'
+      };
+      
+      // 获取所有筛选按钮
+      const filterButtons = document.querySelectorAll('#recommendation-page .flex.space-x-3 button');
+      
+      // 为每个筛选按钮添加点击事件
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // 获取按钮文本内容
+          const buttonText = button.textContent.trim();
+          // 获取对应的食谱容器ID
+          const targetId = categoryMap[buttonText];
+          
+          if (targetId) {
+            // 隐藏所有食谱容器
+            document.querySelectorAll('[id$="-recipes"]').forEach(container => {
+              container.classList.add('hidden');
+            });
+            
+            // 显示目标食谱容器
+            const targetContainer = document.getElementById(targetId);
+            if (targetContainer) {
+              targetContainer.classList.remove('hidden');
+            }
+          }
+        });
+      });
+      
+      // 为什么适合我？展开/收起功能
+      const whyButtons = document.querySelectorAll('.why-suitable-btn');
+      whyButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const targetId = this.getAttribute('data-target');
+          const content = document.getElementById(targetId);
+          const icon = this.querySelector('i');
+          
+          if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+          } else {
+            content.classList.add('hidden');
+            icon.classList.remove('rotate-180');
+          }
+        });
+      });
+    });
+  </script> 
+  <!-- [/JSMOD] f3c_食谱分类切换功能 -- 实现筛选标签切换显示对应类别食谱，以及"为什么适合我"展开收起功能 -->  
+ </body>
+</html>

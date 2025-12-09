@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>
+   健康日记 - 草本仪式
+  </title> 
+  <script src="../javascript/reload.js">
+  </script> 
+  <script src="./1975843643671445504/resource_963310000.js">
+  </script> 
+  <link href="./1975843643671445504/all.min.css" rel="stylesheet"> 
+  <script src="./1975843643671445504/echarts.min.js">
+  </script> 
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        secondary: '#9D8DF1',
+        accent: '#FF9F43',
+        background: '#FDFDFD',
+        card: '#FFFFFF',
+        text: '#1C1C1E',
+        textLight: '#8A8A8E',
+        herbal: '#4CAF50',
+        tea: '#8D6E63',
+        powder: '#795548',
+        aroma: '#BA68C8'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        'card': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'button': '0 2px 8px rgba(106, 141, 115, 0.3)'
+      }
+    }
+  }
+};
+  </script> 
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .product-scroll {
+                scroll-snap-type: x mandatory;
+            }
+            .product-item {
+                scroll-snap-align: start;
+            }
+        }
+  </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-gradient-to-b from-background to-[#F5F5F7] text-text min-h-screen font-sans"> 
+  <!-- [MODULE] a1b_主内容区域 --> 
+  <div class="min-h-screen flex flex-col"> 
+   <!-- [MODULE] c3d_页面内容 --> 
+   <div class="flex-1 overflow-y-auto pb-20"> 
+    <!-- [MODULE] e5f_页面标题区 --> 
+    <div class="px-4 pt-6 pb-4 flex justify-between items-center"> 
+     <div> 
+      <h1 class="text-[clamp(1.5rem,5vw,1.75rem)] font-semibold"> 草本仪式 </h1> 
+      <p class="text-textLight text-sm mt-1"> 探索自然草本的疗愈力量 </p> 
+     </div> 
+     <div class="relative"> 
+      <button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-button transition-transform hover:scale-105" id="search-button"> <i class="fas fa-search"> </i> </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] e5f_页面标题区 -- 包含页面标题"草本仪式"和副标题"探索自然草本的疗愈力量"，右上角有搜索图标 --> 
+    <!-- [MODULE] g7h_定制推荐 --> 
+    <div class="px-4 pb-6"> 
+     <div class="flex justify-between items-center mb-4"> 
+      <h2 class="text-lg font-semibold"> 专为「平和 · 木」体质推荐 </h2> 
+      <a class="text-primary text-sm font-medium flex items-center" href="javascript:void(0);"> 查看全部 <i class="fas fa-chevron-right ml-1 text-xs"> </i> </a> 
+     </div> 
+     <div class="relative"> 
+      <div class="overflow-x-auto scrollbar-hide product-scroll pb-4"> 
+       <div class="flex space-x-3 w-max"> 
+        <!-- 推荐产品1 --> 
+        <div class="w-56 bg-card rounded-xl shadow-card overflow-hidden card-hover product-item"> 
+         <div class="relative"> 
+          <img alt="菊花茶" class="w-full h-40 object-cover" src="./1975843643671445504/2efa411b67818ddd04d2ef3bc92face1.png"> 
+          <div class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">
+            AI匹配 
+          </div> 
+         </div> 
+         <div class="p-3"> 
+          <h3 class="font-medium text-sm mb-1"> 菊花茶 </h3> 
+          <p class="text-textLight text-xs mb-3"> 安神助眠 | 舒缓压力 </p> 
+          <div class="flex justify-between items-center"> 
+           <span class="text-primary font-semibold"> ¥ 58 </span> 
+           <button class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary"> <i class="fas fa-plus text-xs"> </i> </button> 
+          </div> 
+         </div> 
+        </div> 
+        <!-- 推荐产品2 --> 
+        <div class="w-56 bg-card rounded-xl shadow-card overflow-hidden card-hover product-item"> 
+         <div class="relative"> 
+          <img alt="甘草茶" class="w-full h-40 object-cover" src="./1975843643671445504/7e2fb3b68f59af034c674a910c41aca6.png"> 
+          <div class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">
+            AI匹配 
+          </div> 
+         </div> 
+         <div class="p-3"> 
+          <h3 class="font-medium text-sm mb-1"> 甘草茶 </h3> 
+          <p class="text-textLight text-xs mb-3"> 平衡调和 | 润肺止咳 </p> 
+          <div class="flex justify-between items-center"> 
+           <span class="text-primary font-semibold"> ¥ 68 </span> 
+           <button class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary"> <i class="fas fa-plus text-xs"> </i> </button> 
+          </div> 
+         </div> 
+        </div> 
+        <!-- 推荐产品3 --> 
+        <div class="w-56 bg-card rounded-xl shadow-card overflow-hidden card-hover product-item"> 
+         <div class="relative"> 
+          <img alt="姜茶" class="w-full h-40 object-cover" src="./1975843643671445504/9c2b6be1f2094d90930200bbda1fe143.png"> 
+          <div class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">
+            AI匹配 
+          </div> 
+         </div> 
+         <div class="p-3"> 
+          <h3 class="font-medium text-sm mb-1"> 姜茶 </h3> 
+          <p class="text-textLight text-xs mb-3"> 温暖驱寒 | 促进消化 </p> 
+          <div class="flex justify-between items-center"> 
+           <span class="text-primary font-semibold"> ¥ 48 </span> 
+           <button class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary"> <i class="fas fa-plus text-xs"> </i> </button> 
+          </div> 
+         </div> 
+        </div> 
+        <!-- 推荐产品4 --> 
+        <div class="w-56 bg-card rounded-xl shadow-card overflow-hidden card-hover product-item"> 
+         <div class="relative"> 
+          <img alt="薰衣草精油" class="w-full h-40 object-cover" src="./1975843643671445504/b614ed2d823a740a4b2bb2016f82f187.png"> 
+          <div class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">
+            AI匹配 
+          </div> 
+         </div> 
+         <div class="p-3"> 
+          <h3 class="font-medium text-sm mb-1"> 薰衣草精油 </h3> 
+          <p class="text-textLight text-xs mb-3"> 舒缓情绪 | 改善睡眠 </p> 
+          <div class="flex justify-between items-center"> 
+           <span class="text-primary font-semibold"> ¥ 128 </span> 
+           <button class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary"> <i class="fas fa-plus text-xs"> </i> </button> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] g7h_定制推荐 -- 显示为当前体质推荐的草本产品，横向滚动卡片布局，包含产品图片、名称、功效和价格，右上角有AI匹配标签 --> 
+    <!-- [MODULE] i9j_产品分类 --> 
+    <div class="px-4 pb-6"> 
+     <h2 class="text-lg font-semibold mb-4"> 产品分类 </h2> 
+     <!-- 分类筛选器 --> 
+     <div class="flex space-x-2 mb-6 overflow-x-auto scrollbar-hide pb-2"> 
+      <button class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium whitespace-nowrap" data-category="all"> 茶饮 </button> 
+      <button class="px-4 py-2 bg-gray-100 text-textLight rounded-full text-sm font-medium whitespace-nowrap" data-category="powder"> 冲剂 </button> 
+      <button class="px-4 py-2 bg-gray-100 text-textLight rounded-full text-sm font-medium whitespace-nowrap" data-category="aroma"> 芳香疗法 </button> 
+      <button class="px-4 py-2 bg-gray-100 text-textLight rounded-full text-sm font-medium whitespace-nowrap" data-category="supplements"> 营养补充 </button> 
+      <button class="px-4 py-2 bg-gray-100 text-textLight rounded-full text-sm font-medium whitespace-nowrap" data-category="herbs"> 干草药 </button> 
+     </div> 
+     <!-- 产品网格 --> 
+     <div class="grid grid-cols-3 gap-3"> 
+      <!-- 产品1 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="relative pb-[100%]"> 
+        <img alt="绿茶" class="absolute inset-0 w-full h-full object-cover" src="./1975843643671445504/d360773ee6a7fad8eb3b458ea95e1a94.png"> 
+       </div> 
+       <div class="p-3"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-1"> 绿茶 </h3> 
+        <p class="text-textLight text-xs mb-2 line-clamp-1"> 抗氧化 | 提神醒脑 </p> 
+        <div class="flex justify-center items-center py-2"> 
+         <button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-medium"> 查看详情 </button> 
+        </div> 
+       </div> 
+      </div> 
+      <!-- 产品2 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="relative pb-[100%]"> 
+        <img alt="茉莉花茶" class="absolute inset-0 w-full h-full object-cover" src="./1975843643671445504/0b2caf1f3974dbd6c034f769b28e4c8e.png"> 
+       </div> 
+       <div class="p-3"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-1"> 茉莉花茶 </h3> 
+        <p class="text-textLight text-xs mb-2 line-clamp-1"> 舒缓情绪 | 清新口气 </p> 
+        <div class="flex justify-center items-center py-2"> 
+         <button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-medium"> 查看详情 </button> 
+        </div> 
+       </div> 
+      </div> 
+      <!-- 产品3 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="relative pb-[100%]"> 
+        <img alt="洋甘菊茶" class="absolute inset-0 w-full h-full object-cover" src="./1975843643671445504/2d4650d075e28aed593e68273564e7bf.png"> 
+       </div> 
+       <div class="p-3"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-1"> 洋甘菊茶 </h3> 
+        <p class="text-textLight text-xs mb-2 line-clamp-1"> 舒缓焦虑 | 改善睡眠 </p> 
+        <div class="flex justify-center items-center py-2"> 
+         <button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-medium"> 查看详情 </button> 
+        </div> 
+       </div> 
+      </div> 
+      <!-- 产品4 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="relative pb-[100%]"> 
+        <img alt="莲子粉" class="absolute inset-0 w-full h-full object-cover" src="./1975843643671445504/edb13fc8bf927910311d89c2febd8af8.png"> 
+       </div> 
+       <div class="p-3"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-1"> 莲子粉 </h3> 
+        <p class="text-textLight text-xs mb-2 line-clamp-1"> 养心安神 | 健脾养胃 </p> 
+        <div class="flex justify-center items-center py-2"> 
+         <button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-medium"> 查看详情 </button> 
+        </div> 
+       </div> 
+      </div> 
+      <!-- 产品5 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="relative pb-[100%]"> 
+        <img alt="枸杞粉" class="absolute inset-0 w-full h-full object-cover" src="./1975843643671445504/86206435e2f21e7b8984b0ced1d90404.png"> 
+       </div> 
+       <div class="p-3"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-1"> 枸杞粉 </h3> 
+        <p class="text-textLight text-xs mb-2 line-clamp-1"> 滋补肝肾 | 明目养血 </p> 
+        <div class="flex justify-center items-center py-2"> 
+         <button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-medium"> 查看详情 </button> 
+        </div> 
+       </div> 
+      </div> 
+      <!-- 产品6 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="relative pb-[100%]"> 
+        <img alt="薄荷精油" class="absolute inset-0 w-full h-full object-cover" src="./1975843643671445504/8dca259521347cbc8f052980b9e2a177.png"> 
+       </div> 
+       <div class="p-3"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-1"> 薄荷精油 </h3> 
+        <p class="text-textLight text-xs mb-2 line-clamp-1"> 提神醒脑 | 缓解头痛 </p> 
+        <div class="flex justify-center items-center py-2"> 
+         <button class="px-4 py-1.5 bg-primary text-white rounded text-xs font-medium"> 查看详情 </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="mt-6 text-center"> 
+      <button class="px-6 py-2.5 bg-white border border-gray-200 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50"> 加载更多产品 </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] i9j_产品分类 -- 包含分类筛选器（茶饮、冲剂、芳香疗法等）和3列网格布局的产品展示，每个产品卡片包含图片、名称、功效、价格和购买按钮 --> 
+    <!-- [MODULE] k0k_知识中心 --> 
+    <div class="px-4 pb-8"> 
+     <div class="flex justify-between items-center mb-4"> 
+      <h2 class="text-lg font-semibold"> 探索草本智慧 </h2> 
+      <a class="text-primary text-sm font-medium flex items-center" href="javascript:void(0);"> 更多课程 <i class="fas fa-chevron-right ml-1 text-xs"> </i> </a> 
+     </div> 
+     <div class="space-y-4"> 
+      <!-- 知识视频1 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex"> 
+       <div class="relative w-1/3 min-w-[120px]"> 
+        <img alt="薰衣草：自然舒压的秘密" class="w-full h-full object-cover" src="./1975843643671445504/d1bef7ffc40ecdf06cd54619abc2c0dd.png"> 
+        <div class="absolute inset-0 bg-black/30 flex items-center justify-center"> 
+         <i class="fas fa-play-circle text-white text-xl"> </i> 
+        </div> 
+        <div class="absolute bottom-2 right-2 bg-black/50 text-white text-xs px-1.5 py-0.5 rounded">
+          4:25 
+        </div> 
+       </div> 
+       <div class="w-2/3 p-3 flex flex-col justify-center"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-2"> 薰衣草：自然舒压的秘密 </h3> 
+        <p class="text-textLight text-xs line-clamp-2"> 了解薰衣草的多种用途和如何在家中使用它来缓解压力 </p> 
+       </div> 
+      </div> 
+      <!-- 知识视频2 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex"> 
+       <div class="relative w-1/3 min-w-[120px]"> 
+        <img alt="姜的药用价值与食用方法" class="w-full h-full object-cover" src="./1975843643671445504/bb00e3e17713025dc1096fe93f97eedb.png"> 
+        <div class="absolute inset-0 bg-black/30 flex items-center justify-center"> 
+         <i class="fas fa-play-circle text-white text-xl"> </i> 
+        </div> 
+        <div class="absolute bottom-2 right-2 bg-black/50 text-white text-xs px-1.5 py-0.5 rounded">
+          6:10 
+        </div> 
+       </div> 
+       <div class="w-2/3 p-3 flex flex-col justify-center"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-2"> 姜的药用价值与食用方法 </h3> 
+        <p class="text-textLight text-xs line-clamp-2"> 探索姜的健康益处以及如何将其融入日常饮食中 </p> 
+       </div> 
+      </div> 
+      <!-- 知识视频3 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex"> 
+       <div class="relative w-1/3 min-w-[120px]"> 
+        <img alt="四季养生茶饮配方" class="w-full h-full object-cover" src="./1975843643671445504/7ba25fbdb97b643f22398181df1679b1.png"> 
+        <div class="absolute inset-0 bg-black/30 flex items-center justify-center"> 
+         <i class="fas fa-play-circle text-white text-xl"> </i> 
+        </div> 
+        <div class="absolute bottom-2 right-2 bg-black/50 text-white text-xs px-1.5 py-0.5 rounded">
+          8:35 
+        </div> 
+       </div> 
+       <div class="w-2/3 p-3 flex flex-col justify-center"> 
+        <h3 class="font-medium text-sm mb-1 line-clamp-2"> 四季养生茶饮配方 </h3> 
+        <p class="text-textLight text-xs line-clamp-2"> 根据中医理论，学习适合不同季节的草本茶饮调配方法 </p> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] k0k_知识中心 -- 包含草本知识视频课程，垂直排列的视频卡片，每个卡片有封面图、标题、简介和时长，左侧有播放按钮 --> 
+   </div> 
+   <!-- [/MODULE] c3d_页面内容 --> 
+   <!-- [MODULE] q4r_底部导航栏 --> 
+   <div class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-10"> 
+    <div class="grid grid-cols-3 h-16"> 
+     <!-- 扫描 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-camera text-lg"> </i> <span class="text-xs mt-1"> 扫描 </span> </a> 
+     <!-- 日记 --> 
+     <a class="flex flex-col items-center justify-center text-primary" href="javascript:void(0);"> <i class="fas fa-book-open text-lg"> </i> <span class="text-xs mt-1 font-medium"> 日记 </span> </a> 
+     <!-- 我的 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-user text-lg"> </i> <span class="text-xs mt-1"> 我的 </span> </a> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] q4r_底部导航栏 -- 包含今日概览、健康日记、我的计划、我的成长四个导航项，当前"健康日记"标签处于高亮选中状态 --> 
+  </div> 
+  <!-- [/MODULE] a1b_主内容区域 --> 
+  <!-- [JSMOD] s5t_分类筛选交互 --> 
+  <script id="category-filter">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有分类按钮
+  var categoryButtons = document.querySelectorAll('[data-category]');
+
+  // 为每个分类按钮添加点击事件
+  categoryButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      // 移除所有按钮的选中状态
+      categoryButtons.forEach(function (btn) {
+        btn.classList.remove('bg-primary', 'text-white');
+        btn.classList.add('bg-gray-100', 'text-textLight');
+      });
+
+      // 设置当前按钮为选中状态
+      this.classList.remove('bg-gray-100', 'text-textLight');
+      this.classList.add('bg-primary', 'text-white');
+
+      // 获取选中的分类
+      var selectedCategory = this.getAttribute('data-category');
+      console.log('选中分类:', selectedCategory);
+
+      // 这里可以添加实际的产品筛选逻辑
+      // ...
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] s5t_分类筛选交互 -- 实现产品分类筛选功能，点击不同分类按钮切换选中状态 --> 
+  <!-- [JSMOD] u6v_卡片点击交互 --> 
+  <script id="card-interactions">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 为推荐产品卡片添加点击事件
+  var recommendedProducts = document.querySelectorAll('.product-item');
+  recommendedProducts.forEach(function (product) {
+    product.addEventListener('click', function (e) {
+      // 检查点击的是否是"加入购物车"按钮
+      if (e.target.closest('button')) {
+        e.stopPropagation();
+        alert('已添加到购物车');
+        return;
+      }
+      // 否则进入产品详情页
+      var productName = this.querySelector('h3').textContent;
+      alert("\u67E5\u770B\u4EA7\u54C1\u8BE6\u60C5:".concat(productName));
+    });
+  });
+
+  // 为知识视频卡片添加点击事件
+  var knowledgeVideos = document.querySelectorAll('.k0k_知识中心 .card-hover');
+  knowledgeVideos.forEach(function (video) {
+    video.addEventListener('click', function () {
+      var videoTitle = this.querySelector('h3').textContent;
+      alert("\u64AD\u653E\u89C6\u9891:".concat(videoTitle));
+    });
+  });
+
+  // 为搜索按钮添加点击事件
+  var searchButton = document.getElementById('search-button');
+  if (searchButton) {
+    searchButton.addEventListener('click', function () {
+      alert('打开搜索功能');
+    });
+  }
+});
+  </script> 
+  <!-- [/JSMOD] u6v_卡片点击交互 -- 处理产品卡片和知识视频卡片的点击事件，实现加入购物车和查看详情功能 --> 
+  <!-- [JSMOD] w7w_导航栏交互 --> 
+  <script id="navigation-interaction">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有导航项
+  var navItems = document.querySelectorAll('.q4r_底部导航栏 a');
+
+  // 为每个导航项添加点击事件
+  navItems.forEach(function (item, index) {
+    item.addEventListener('click', function () {
+      // 移除所有导航项的选中状态
+      navItems.forEach(function (nav) {
+        nav.classList.remove('text-primary');
+        nav.classList.add('text-textLight');
+      });
+
+      // 设置当前导航项为选中状态
+      this.classList.remove('text-textLight');
+      this.classList.add('text-primary');
+      var pages = ['扫描', '日记', '我的'];
+      console.log("切换到" + pages[index] + "页面");
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] w7w_导航栏交互 -- 实现底部导航栏的切换功能，点击不同导航项切换选中状态 -->   
+ </body>
+</html>

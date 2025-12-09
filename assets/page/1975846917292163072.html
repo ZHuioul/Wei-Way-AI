@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>健康日记 - 正念运动</title> 
+  <script src="../javascript/reload.js"></script> 
+  <script src="./1975846917292163072/resource_3283810000.js"></script> 
+  <link href="./1975846917292163072/all.min.css" rel="stylesheet"> 
+  <script src="./1975846917292163072/echarts.min.js"></script> 
+  <script>tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        secondary: '#FF9F43',
+        accent: '#74B9FF',
+        background: '#FDFDFD',
+        card: '#FFFFFF',
+        text: '#1C1C1E',
+        textLight: '#8A8A8E'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        'card': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'button': '0 2px 8px rgba(106, 141, 115, 0.3)'
+      }
+    }
+  }
+};</script> 
+  <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .tab-active {
+                color: #6A8D73;
+                border-bottom: 2px solid #6A8D73;
+            }
+            .tab-inactive {
+                color: #8A8A8E;
+                border-bottom: 2px solid transparent;
+            }
+            .acupoint-highlight {
+                transition: all 0.3s ease;
+            }
+            .acupoint-highlight:hover {
+                transform: scale(1.05);
+                filter: brightness(1.1);
+            }
+        }
+    </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-background text-text min-h-screen font-sans"> 
+  <!-- [MODULE] a1b_主内容区域 --> 
+  <div class="min-h-screen flex flex-col"> 
+   <!-- [MODULE] c3d_页面内容 --> 
+   <div class="flex-1 overflow-y-auto pb-20"> 
+    <!-- [MODULE] e5f_页面标题区 --> 
+    <div class="px-4 pt-6 pb-4 flex justify-between items-center"> 
+     <div class="flex items-center space-x-4"> 
+      <a class="yt-a-defalut-link" target="_top" is-page="true" href="javascript:void(0);" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=6&amp;pageType=app&amp;uuid=1975819050403495936&amp;appName=Wei Way AI副本" onclick="ytCustomLinkNavigation()" custom-a="true" is-add="true" style="display: inline; padding: 0px; border: 0px; box-shadow: none;"> <button class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-card hover:bg-gray-50 transition-colors yt-editor" id="back-button" value="button" data-selectorname="#back-button" style> <i class="fas fa-arrow-left text-text"> </i> </button> </a> 
+      <div> 
+       <h1 class="text-[clamp(1.5rem,5vw,1.75rem)] font-semibold"> 正念运动 </h1> 
+       <p class="text-textLight text-sm mt-1"> 身心平衡的练习之旅 </p> 
+      </div> 
+     </div> 
+     <div class="relative"> 
+      <button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-button transition-transform hover:scale-105" id="profile-button"> <i class="fas fa-user"> </i> </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] e5f_页面标题区 -- 包含页面标题"正念运动"和副标题"身心平衡的练习之旅"，右上角有个人资料图标 --> 
+    <!-- [MODULE] z1x_每日推荐 --> 
+    <div class="px-4 pb-6"> 
+     <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover" id="daily-recommendation"> 
+      <div class="relative h-48"> 
+       <img alt="晨间太极流动" class="w-full h-full object-cover" src="./1975846917292163072/a701d8c33d761ec0fa984aa9d3732c3c.png"> 
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end"> 
+        <div class="p-5 text-white"> 
+         <span class="px-2 py-1 bg-primary/90 rounded-full text-xs font-medium mb-2 inline-block"> 今日推荐 </span> 
+         <h2 class="text-xl font-semibold mt-1"> 5分钟晨间太极流动 </h2> 
+         <p class="text-white/80 text-sm mt-1"> 唤醒身体能量，平衡心绪 </p> 
+        </div> 
+       </div> 
+       <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/30 transition-colors"> <i class="fas fa-heart"> </i> </button> 
+      </div> 
+      <div class="p-5"> 
+       <div class="flex items-center justify-between mb-4"> 
+        <div class="flex items-center space-x-3"> 
+         <div class="flex items-center text-yellow-400 text-sm"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.9 </span> 
+          <span class="ml-1 text-textLight"> (1.2k人练习) </span> 
+         </div> 
+         <div class="h-3 w-3 rounded-full bg-gray-200"> 
+         </div> 
+         <span class="text-sm text-textLight"> 初级 </span> 
+         <div class="h-3 w-3 rounded-full bg-gray-200"> 
+         </div> 
+         <span class="text-sm text-textLight"> 5分钟 </span> 
+        </div> 
+       </div> 
+       <button class="w-full py-3 bg-primary text-white rounded-lg text-sm font-medium transition-colors hover:bg-primary/90 flex items-center justify-center shadow-button"> <i class="fas fa-play-circle mr-2"> </i> 开始练习 </button> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] z1x_每日推荐 -- 显示今日推荐的太极练习，包含封面图、标题、评分、难度、时长信息和"开始练习"按钮 --> 
+    <!-- [MODULE] c4v_分类筛选器 --> 
+    <div class="px-4 pb-4"> 
+     <div class="flex overflow-x-auto scrollbar-hide space-x-6 pb-2" id="category-tabs"> 
+      <button class="tab-active whitespace-nowrap py-2 font-medium text-sm" data-category="all"> 全部 </button> 
+      <button class="tab-inactive whitespace-nowrap py-2 font-medium text-sm" data-category="taiji"> 太极 </button> 
+      <button class="tab-inactive whitespace-nowrap py-2 font-medium text-sm" data-category="acupressure"> 穴位按摩 </button> 
+      <button class="tab-inactive whitespace-nowrap py-2 font-medium text-sm" data-category="meditation"> 冥想 </button> 
+      <button class="tab-inactive whitespace-nowrap py-2 font-medium text-sm" data-category="breathing"> 呼吸 </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] c4v_分类筛选器 -- 包含全部、太极、穴位按摩、冥想、呼吸五个分类标签，点击可切换不同类型的练习内容 --> 
+    <!-- [MODULE] v5b_练习库 --> 
+    <div class="px-4 pb-6" id="exercises-library"> 
+     <h3 class="text-lg font-semibold mb-4"> 推荐练习 </h3> 
+     <!-- 太极分类练习 --> 
+     <div class="space-y-4 mb-6" id="taiji-exercises"> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-1"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="8式太极入门" class="w-full h-full object-cover" src="./1975846917292163072/9ae817175eb45fe077fe1fb92b8d56ff.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 8式太极入门 </h4> 
+         <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs"> 初级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 掌握基础太极动作，改善身体柔韧性和平衡感 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.8 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 12分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-2"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="太极减压序列" class="w-full h-full object-cover" src="./1975846917292163072/544bd75f4384e6748cb1b35940386922.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 太极减压序列 </h4> 
+         <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs"> 中级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 舒缓压力的太极动作组合，缓解焦虑情绪 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.7 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 15分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 穴位按摩分类练习 --> 
+     <div class="space-y-4 mb-6 hidden" id="acupressure-exercises"> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-3"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="头痛缓解穴位" class="w-full h-full object-cover" src="./1975846917292163072/53f7cfe16c49a63d624c48c7cb962774.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 头痛缓解穴位 </h4> 
+         <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs"> 初级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 按摩特定穴位缓解紧张性头痛和偏头痛 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.9 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 8分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-4"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="助眠穴位按摩" class="w-full h-full object-cover" src="./1975846917292163072/287044359f701c1dabd08104ce000fce.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 助眠穴位按摩 </h4> 
+         <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs"> 初级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 通过按摩穴位促进放松，改善睡眠质量 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.7 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 10分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 冥想分类练习 --> 
+     <div class="space-y-4 mb-6 hidden" id="meditation-exercises"> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-5"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="正念冥想基础" class="w-full h-full object-cover" src="./1975846917292163072/4f94375915108343ee305d1b1bbdf39e.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 正念冥想基础 </h4> 
+         <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs"> 初级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 学习专注于呼吸的基础冥想技巧 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.9 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 10分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-6"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="慈心冥想" class="w-full h-full object-cover" src="./1975846917292163072/2264df8aaa9755f32716680b0f8ea4d9.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 慈心冥想 </h4> 
+         <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs"> 中级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 培养对自己和他人的善意与 compassion </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.8 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 15分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 呼吸分类练习 --> 
+     <div class="space-y-4 mb-6 hidden" id="breathing-exercises"> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-7"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="4-7-8呼吸法" class="w-full h-full object-cover" src="./1975846917292163072/ffe2acbb96e8782137701633c4914c0a.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 4-7-8呼吸法 </h4> 
+         <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs"> 初级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 缓解焦虑的科学呼吸技巧，快速平静心绪 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.9 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 5分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover flex" id="exercise-card-8"> 
+       <div class="w-24 h-24 flex-shrink-0"> 
+        <img alt="交替鼻孔呼吸" class="w-full h-full object-cover" src="./1975846917292163072/389316f858ed5b1043c16103e38431a1.png"> 
+       </div> 
+       <div class="flex-1 p-4"> 
+        <div class="flex justify-between items-start"> 
+         <h4 class="font-medium text-sm"> 交替鼻孔呼吸 </h4> 
+         <span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs"> 中级 </span> 
+        </div> 
+        <p class="text-textLight text-xs mt-1 line-clamp-2"> 平衡自主神经系统，提升专注力 </p> 
+        <div class="flex items-center justify-between mt-2"> 
+         <div class="flex items-center text-yellow-400 text-xs"> 
+          <i class="fas fa-star"> </i> 
+          <span class="ml-1 text-text"> 4.7 </span> 
+         </div> 
+         <span class="text-xs text-textLight"> 8分钟 </span> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <button class="w-full py-2.5 border border-gray-200 rounded-lg text-sm font-medium text-textLight transition-colors hover:bg-gray-50 mt-2"> 查看更多练习 </button> 
+    </div> 
+    <!-- [/MODULE] v5b_练习库 -- 展示各类练习课程卡片，包含缩略图、标题、难度、描述、评分和时长信息，点击可进入练习详情 --> 
+    <!-- [MODULE] n6m_互动指南 --> 
+    <div class="px-4 pb-6"> 
+     <h3 class="text-lg font-semibold mb-4"> 互动指南 </h3> 
+     <!-- 穴位按摩交互模型 --> 
+     <div class="bg-card rounded-xl shadow-card p-5 mb-6" id="acupoint-model"> 
+      <h4 class="font-semibold mb-4"> 穴位按摩参考 </h4> 
+      <div class="flex flex-col md:flex-row gap-5"> 
+       <div class="flex-1"> 
+        <div class="bg-gray-100 rounded-lg p-4 flex justify-center items-center h-64 mb-4 relative" id="acupoint-model-container"> 
+         <img alt="人体穴位模型" class="max-h-full object-contain" id="human-model" src="./1975846917292163072/3803dee55d8dd82be130426e05069025.png"> 
+         <!-- 穴位标记点 --> 
+         <div class="absolute acupoint-highlight cursor-pointer" data-point="taichong" style="top: 30%; left: 40%;"> 
+          <div class="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center animate-pulse"> 
+           <i class="fas fa-plus text-white text-xs"> </i> 
+          </div> 
+         </div> 
+         <div class="absolute acupoint-highlight cursor-pointer" data-point="neiguan" style="top: 45%; left: 65%;"> 
+          <div class="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center animate-pulse"> 
+           <i class="fas fa-plus text-white text-xs"> </i> 
+          </div> 
+         </div> 
+         <div class="absolute acupoint-highlight cursor-pointer" data-point="zusanli" style="top: 60%; left: 50%;"> 
+          <div class="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center animate-pulse"> 
+           <i class="fas fa-plus text-white text-xs"> </i> 
+          </div> 
+         </div> 
+        </div> 
+        <div class="grid grid-cols-3 gap-2"> 
+         <button class="py-2 bg-gray-100 rounded-lg text-sm font-medium transition-colors hover:bg-gray-200" id="view-front"> <i class="fas fa-user mr-1"> </i> 正面 </button> 
+         <button class="py-2 bg-gray-100 rounded-lg text-sm font-medium transition-colors hover:bg-gray-200" id="view-side"> <i class="fas fa-user-friends mr-1"> </i> 侧面 </button> 
+         <button class="py-2 bg-gray-100 rounded-lg text-sm font-medium transition-colors hover:bg-gray-200" id="view-back"> <i class="fas fa-user-check mr-1"> </i> 背面 </button> 
+        </div> 
+       </div> 
+       <div class="flex-1" id="acupoint-info"> 
+        <div class="bg-blue-50 rounded-lg p-4 mb-4" id="selected-acupoint"> 
+         <h5 class="font-medium text-primary mb-2" id="acupoint-name"> 太冲穴 (Taichong) </h5> 
+         <p class="text-sm text-textLight mb-3" id="acupoint-location"> 位置：足背第一、二跖骨结合部前方凹陷处 </p> 
+         <p class="text-sm text-text" id="acupoint-benefits"> 功效：缓解头痛、眩晕、情绪压力，改善睡眠质量 </p> 
+         <div class="mt-4 flex items-center text-xs text-textLight"> 
+          <i class="fas fa-hand-paper mr-1"> </i> 
+          <span> 按压3-5分钟，力度适中有酸胀感 </span> 
+         </div> 
+        </div> 
+        <div class="space-y-3"> 
+         <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer"> 
+          <div class="flex items-center"> 
+           <i class="fas fa-video text-primary mr-3"> </i> 
+           <div> 
+            <p class="text-sm font-medium"> 穴位定位视频 </p> 
+            <p class="text-xs text-textLight"> 2:15 分钟 </p> 
+           </div> 
+          </div> 
+          <i class="fas fa-chevron-right text-textLight"> </i> 
+         </div> 
+         <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer"> 
+          <div class="flex items-center"> 
+           <i class="fas fa-book-open text-primary mr-3"> </i> 
+           <div> 
+            <p class="text-sm font-medium"> 穴位按摩指南 </p> 
+            <p class="text-xs text-textLight"> 图文详解 </p> 
+           </div> 
+          </div> 
+          <i class="fas fa-chevron-right text-textLight"> </i> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- 冥想与呼吸音频播放器 --> 
+     <div class="bg-card rounded-xl shadow-card p-5" id="audio-player-section"> 
+      <h4 class="font-semibold mb-4"> 冥想与呼吸音频 </h4> 
+      <div class="space-y-4"> 
+       <!-- 音频播放器 --> 
+       <div class="bg-gray-50 rounded-xl p-4" id="audio-player"> 
+        <div class="flex items-center gap-4 mb-4"> 
+         <img alt="缓解焦虑冥想" class="w-16 h-16 rounded-lg object-cover" src="./1975846917292163072/4d76e4a312deb9c4a73b9dad6bfb565e.png"> 
+         <div class="flex-1 min-w-0"> 
+          <h5 class="font-medium text-sm truncate"> 缓解焦虑冥想 </h5> 
+          <p class="text-xs text-textLight"> 10分钟 • 引导式 </p> 
+          <div class="flex items-center mt-1"> 
+           <div class="flex items-center text-yellow-400 text-xs mr-2"> 
+            <i class="fas fa-star"> </i> 
+            <span class="ml-1 text-text"> 4.9 </span> 
+           </div> 
+           <span class="text-xs text-textLight"> 3.2k 次播放 </span> 
+          </div> 
+         </div> 
+         <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center" id="play-button"> <i class="fas fa-play"> </i> </button> 
+        </div> 
+        <!-- 进度条 --> 
+        <div class="mb-2"> 
+         <div class="w-full h-1 bg-gray-200 rounded-full overflow-hidden"> 
+          <div class="h-full bg-primary rounded-full" id="progress-bar" style="width: 35%"> 
+          </div> 
+         </div> 
+        </div> 
+        <div class="flex justify-between text-xs text-textLight"> 
+         <span id="current-time"> 3:30 </span> 
+         <span id="total-time"> 10:00 </span> 
+        </div> 
+       </div> 
+       <!-- 音频模式选择 --> 
+       <div> 
+        <h5 class="text-sm font-medium mb-3"> 音频模式 </h5> 
+        <div class="grid grid-cols-2 gap-3"> 
+         <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary transition-colors" id="mode-relax"> 
+          <div class="flex items-center justify-between mb-2"> 
+           <h6 class="font-medium text-sm"> 缓解焦虑 </h6> 
+           <i class="fas fa-volume-up text-textLight"> </i> 
+          </div> 
+          <p class="text-xs text-textLight"> 舒缓音乐 + 引导语 </p> 
+         </div> 
+         <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary transition-colors" id="mode-sleep"> 
+          <div class="flex items-center justify-between mb-2"> 
+           <h6 class="font-medium text-sm"> 快速入眠 </h6> 
+           <i class="fas fa-moon text-textLight"> </i> 
+          </div> 
+          <p class="text-xs text-textLight"> 白噪音 + 缓慢引导 </p> 
+         </div> 
+         <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary transition-colors" id="mode-focus"> 
+          <div class="flex items-center justify-between mb-2"> 
+           <h6 class="font-medium text-sm"> 专注提升 </h6> 
+           <i class="fas fa-brain text-textLight"> </i> 
+          </div> 
+          <p class="text-xs text-textLight"> 阿尔法波 + 无引导 </p> 
+         </div> 
+         <div class="border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-primary transition-colors" id="mode-breathing"> 
+          <div class="flex items-center justify-between mb-2"> 
+           <h6 class="font-medium text-sm"> 呼吸引导 </h6> 
+           <i class="fas fa-lungs text-textLight"> </i> 
+          </div> 
+          <p class="text-xs text-textLight"> 呼吸节奏 + 提示音 </p> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] n6m_互动指南 -- 包含穴位按摩交互模型和冥想呼吸音频播放器，可查看穴位信息和选择不同音频模式 --> 
+   </div> 
+   <!-- [/MODULE] c3d_页面内容 --> 
+   <!-- [MODULE] q4r_底部导航栏 --> 
+   <div class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-10"> 
+    <div class="grid grid-cols-3 h-16"> 
+     <!-- 扫描 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-camera text-lg" href="javascript:void(0);"> </i> <span class="text-xs mt-1"> 扫描 </span> </a> 
+     <!-- 日记 --> 
+     <a class="flex flex-col items-center justify-center text-primary" href="javascript:void(0);"> <i class="fas fa-book text-lg" href="javascript:void(0);"> </i> <span class="text-xs mt-1 font-medium"> 日记 </span> </a> 
+     <!-- 我的 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-user text-lg" href="javascript:void(0);"> </i> <span class="text-xs mt-1"> 我的 </span> </a> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] q4r_底部导航栏 -- 包含今日概览、健康日记、我的计划、我的成长四个导航项，当前"健康日记"标签处于高亮选中状态 --> 
+  </div> 
+  <!-- [/MODULE] a1b_主内容区域 --> 
+  <!-- [JSMOD] b8n_分类标签交互 --> 
+  <script id="category-tabs-script">document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有分类标签和对应的内容区域
+  var tabs = document.querySelectorAll('#category-tabs button');
+  var taijiExercises = document.getElementById('taiji-exercises');
+  var acupressureExercises = document.getElementById('acupressure-exercises');
+  var meditationExercises = document.getElementById('meditation-exercises');
+  var breathingExercises = document.getElementById('breathing-exercises');
+
+  // 初始显示所有练习
+  function showAllExercises() {
+    taijiExercises.classList.remove('hidden');
+    acupressureExercises.classList.remove('hidden');
+    meditationExercises.classList.remove('hidden');
+    breathingExercises.classList.remove('hidden');
+  }
+
+  // 显示特定分类的练习
+  function showCategory(category) {
+    // 隐藏所有练习
+    taijiExercises.classList.add('hidden');
+    acupressureExercises.classList.add('hidden');
+    meditationExercises.classList.add('hidden');
+    breathingExercises.classList.add('hidden');
+
+    // 显示选中的分类
+    if (category === 'taiji') {
+      taijiExercises.classList.remove('hidden');
+    } else if (category === 'acupressure') {
+      acupressureExercises.classList.remove('hidden');
+    } else if (category === 'meditation') {
+      meditationExercises.classList.remove('hidden');
+    } else if (category === 'breathing') {
+      breathingExercises.classList.remove('hidden');
+    } else {
+      showAllExercises();
+    }
+  }
+
+  // 为每个标签添加点击事件
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      // 移除所有标签的激活状态
+      tabs.forEach(function (t) {
+        t.classList.remove('tab-active');
+        t.classList.add('tab-inactive');
+      });
+
+      // 设置当前标签为激活状态
+      this.classList.remove('tab-inactive');
+      this.classList.add('tab-active');
+
+      // 显示对应的分类内容
+      var category = this.getAttribute('data-category');
+      showCategory(category);
+    });
+  });
+});</script> 
+  <!-- [/JSMOD] b8n_分类标签交互 -- 实现分类标签切换功能，点击不同标签显示对应类别的练习内容 --> 
+  <!-- [JSMOD] m9k_穴位交互 --> 
+  <script id="acupoint-interaction-script">document.addEventListener('DOMContentLoaded', function () {
+  // 穴位数据
+  var acupoints = {
+    taichong: {
+      name: '太冲穴 (Taichong)',
+      location: '位置：足背第一、二跖骨结合部前方凹陷处',
+      benefits: '功效：缓解头痛、眩晕、情绪压力，改善睡眠质量'
+    },
+    neiguan: {
+      name: '内关穴 (Neiguan)',
+      location: '位置：前臂掌侧，腕横纹上约两寸，两筋之间',
+      benefits: '功效：缓解心悸、胸闷、胃痛，改善焦虑情绪'
+    },
+    zusanli: {
+      name: '足三里 (Zusanli)',
+      location: '位置：外膝眼下三寸，胫骨外侧约一横指处',
+      benefits: '功效：增强免疫力，改善消化功能，缓解疲劳'
+    }
+  };
+
+  // 获取穴位标记点和信息显示区域
+  var acupointPoints = document.querySelectorAll('.acupoint-highlight');
+  var acupointName = document.getElementById('acupoint-name');
+  var acupointLocation = document.getElementById('acupoint-location');
+  var acupointBenefits = document.getElementById('acupoint-benefits');
+
+  // 为每个穴位标记点添加点击事件
+  acupointPoints.forEach(function (point) {
+    point.addEventListener('click', function () {
+      var pointId = this.getAttribute('data-point');
+      var acupoint = acupoints[pointId];
+      if (acupoint) {
+        acupointName.textContent = acupoint.name;
+        acupointLocation.textContent = acupoint.location;
+        acupointBenefits.textContent = acupoint.benefits;
+      }
+    });
+  });
+
+  // 穴位模型视角切换
+  var viewFront = document.getElementById('view-front');
+  var viewSide = document.getElementById('view-side');
+  var viewBack = document.getElementById('view-back');
+  var humanModel = document.getElementById('human-model');
+  if (viewFront && viewSide && viewBack && humanModel) {
+    viewFront.addEventListener('click', function () {
+      humanModel.src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/300x450.png';
+    });
+    viewSide.addEventListener('click', function () {
+      humanModel.src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/300x450.png';
+    });
+    viewBack.addEventListener('click', function () {
+      humanModel.src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/300x450.png';
+    });
+  }
+});</script> 
+  <!-- [/JSMOD] m9k_穴位交互 -- 实现穴位模型交互功能，点击不同穴位显示相应信息，可切换模型视角 --> 
+  <!-- [JSMOD] p0l_音频播放器交互 --> 
+  <script id="audio-player-script">document.addEventListener('DOMContentLoaded', function () {
+  // 获取音频播放器元素
+  var playButton = document.getElementById('play-button');
+  var progressBar = document.getElementById('progress-bar');
+  var currentTimeDisplay = document.getElementById('current-time');
+  var totalTimeDisplay = document.getElementById('total-time');
+  var modeButtons = document.querySelectorAll('#audio-player-section [id^="mode-"]');
+  var isPlaying = false;
+  var progress = 35; // 当前进度百分比
+
+  // 播放/暂停按钮交互
+  if (playButton) {
+    playButton.addEventListener('click', function () {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        this.innerHTML = '<i class="fas fa-pause"></i>';
+        // 模拟播放进度更新
+        startProgressUpdate();
+      } else {
+        this.innerHTML = '<i class="fas fa-play"></i>';
+        // 停止进度更新
+        stopProgressUpdate();
+      }
+    });
+  }
+
+  // 进度条更新
+  var progressInterval;
+  function startProgressUpdate() {
+    progressInterval = setInterval(function () {
+      progress += 0.5;
+      if (progress > 100) progress = 0;
+      progressBar.style.width = progress + '%';
+
+      // 更新当前时间显示
+      updateTimeDisplay();
+    }, 1000);
+  }
+  function stopProgressUpdate() {
+    clearInterval(progressInterval);
+  }
+
+  // 更新时间显示
+  function updateTimeDisplay() {
+    if (currentTimeDisplay && totalTimeDisplay) {
+      // 总时长10分钟
+      var totalSeconds = 10 * 60;
+      var currentSeconds = Math.floor(totalSeconds * progress / 100);
+
+      // 格式化时间
+      var currentMinutes = Math.floor(currentSeconds / 60);
+      var currentSecs = currentSeconds % 60;
+      currentTimeDisplay.textContent = "".concat(currentMinutes, ":").concat(currentSecs < 10 ? '0' : '').concat(currentSecs);
+    }
+  }
+
+  // 音频模式选择
+  modeButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      // 移除所有模式的选中状态
+      modeButtons.forEach(function (btn) {
+        btn.classList.remove('border-primary');
+        btn.classList.add('border-gray-200');
+      });
+
+      // 设置当前模式为选中状态
+      this.classList.remove('border-gray-200');
+      this.classList.add('border-primary');
+
+      // 更新播放器信息
+      var modeName = this.querySelector('h6').textContent;
+      var audioTitle = document.querySelector('#audio-player h5');
+      var audioSubtitle = document.querySelector('#audio-player p.text-xs.text-textLight');
+      if (audioTitle && audioSubtitle) {
+        audioTitle.textContent = "".concat(modeName, "\u51A5\u60F3");
+        if (modeName === '缓解焦虑') {
+          document.querySelector('#audio-player img').src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/500x500.png';
+          audioSubtitle.textContent = '10分钟 • 引导式';
+          totalTimeDisplay.textContent = '10:00';
+        } else if (modeName === '快速入眠') {
+          document.querySelector('#audio-player img').src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/500x500.png';
+          audioSubtitle.textContent = '20分钟 • 引导式';
+          totalTimeDisplay.textContent = '20:00';
+        } else if (modeName === '专注提升') {
+          document.querySelector('#audio-player img').src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/500x500.png';
+          audioSubtitle.textContent = '15分钟 • 无引导';
+          totalTimeDisplay.textContent = '15:00';
+        } else if (modeName === '呼吸引导') {
+          document.querySelector('#audio-player img').src = 'https://design.gemcoder.com/staticResource/systemDefaultImages/500x500.png';
+          audioSubtitle.textContent = '8分钟 • 引导式';
+          totalTimeDisplay.textContent = '8:00';
+        }
+      }
+
+      // 重置进度
+      progress = 0;
+      progressBar.style.width = '0%';
+      currentTimeDisplay.textContent = '0:00';
+    });
+  });
+});</script> 
+  <!-- [/JSMOD] p0l_音频播放器交互 -- 实现音频播放器功能，包括播放/暂停控制、进度条更新、音频模式切换 --> 
+  <!-- [JSMOD] k2j_练习卡片交互 --> 
+  <script id="exercise-card-interaction">document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有练习卡片
+  var exerciseCards = document.querySelectorAll('#exercises-library .card-hover');
+
+  // 为每个练习卡片添加点击事件
+  exerciseCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      var exerciseTitle = this.querySelector('h4').textContent;
+      alert("\u8FDB\u5165\u7EC3\u4E60:".concat(exerciseTitle));
+    });
+  });
+
+  // 每日推荐卡片点击事件
+  var dailyRecommendation = document.getElementById('daily-recommendation');
+  if (dailyRecommendation) {
+    dailyRecommendation.addEventListener('click', function (e) {
+      // 防止冒泡到卡片内部按钮
+      if (!e.target.closest('button')) {
+        alert('进入今日推荐练习详情');
+      }
+    });
+  }
+});</script> 
+  <!-- [/JSMOD] k2j_练习卡片交互 -- 实现练习卡片点击事件，点击卡片进入相应练习详情 --> 
+  <!-- [JSMOD] w7w_导航栏交互 --> 
+  <script id="navigation-interaction">document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有导航项
+  var navItems = document.querySelectorAll('.q4r_底部导航栏 a');
+
+  // 为每个导航项添加点击事件
+  navItems.forEach(function (item, index) {
+    item.addEventListener('click', function () {
+      // 移除所有导航项的选中状态
+      navItems.forEach(function (nav) {
+        nav.classList.remove('text-primary');
+        nav.classList.add('text-textLight');
+      });
+
+      // 设置当前导航项为选中状态
+      item.classList.remove('text-textLight');
+      item.classList.add('text-primary');
+      var pages = ['今日概览', '健康日记', '我的计划', '我的成长'];
+      console.log("切换到".concat(pages[index], "页面"));
+    });
+  });
+});</script> 
+  <!-- [/JSMOD] w7w_导航栏交互 -->  
+ </body>
+</html>

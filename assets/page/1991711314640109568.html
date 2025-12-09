@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>我的 - Wei Way</title> 
+  <script src="../javascript/reload.js"></script> 
+  <script src="./1991711314640109568/resource_6891610000.js"></script> 
+  <link href="./1991711314640109568/all.min.css" rel="stylesheet"> 
+  <script>tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        secondary: '#F5F5F7',
+        textPrimary: '#1C1C1E',
+        textSecondary: '#3C3C43'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+};</script> 
+  <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow-sm {
+                text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #6A8D73 0%, #8BAF94 100%);
+            }
+            .transition-transform-opacity {
+                transition-property: transform, opacity;
+            }
+        }
+    </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-secondary font-sans text-textPrimary min-h-screen flex flex-col"> 
+  <!-- [MODULE] a1b_主内容区域 --> 
+  <main class="flex-1"> 
+   <!-- [MODULE] c3d_我的页面 --> 
+   <div id="profile-page" class="w-full"> 
+    <!-- [MODULE] e5f_我的页面:顶部个人档案头图 --> 
+    <div class="relative h-48 bg-gradient-primary overflow-hidden"> 
+     <div class="absolute inset-0 bg-black/10"> 
+     </div> 
+     <div class="container mx-auto px-4 h-full flex flex-col justify-end pb-6 relative z-10"> 
+      <div class="flex items-center justify-between"> 
+       <div> 
+        <h1 class="text-white text-xl font-medium"> 您好，李明！ </h1> 
+        <p class="text-white/90 text-sm mt-1"> 您的体质：平和·木 </p> 
+       </div> 
+       <button class="text-white text-sm bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-full transition-colors"> 编辑资料 </button> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] e5f_我的页面:顶部个人档案头图 -- 包含问候语、体质信息和编辑资料按钮 --> 
+    <div class="container mx-auto px-4 py-5"> 
+     <!-- [MODULE] g7h_我的页面:健康档案卡片 --> 
+     <div class="bg-white rounded-xl shadow-sm mb-5 overflow-hidden"> 
+      <div class="p-4 border-b border-gray-100"> 
+       <div class="flex items-center justify-between"> 
+        <h2 class="font-medium text-lg"> 我的健康档案 </h2> 
+        <button id="toggle-profile" class="text-gray-500 hover:text-primary transition-colors"> <i class="fas fa-chevron-down transition-transform duration-300"> </i> </button> 
+       </div> 
+      </div> 
+      <div id="profile-summary" class="p-4"> 
+       <div class="grid grid-cols-2 gap-3"> 
+        <div class="flex items-center"> 
+         <i class="fas fa-birthday-cake text-primary mr-2"> </i> 
+         <span> 33岁 </span> 
+        </div> 
+        <div class="flex items-center"> 
+         <i class="fas fa-map-marker-alt text-primary mr-2"> </i> 
+         <span> 美国，旧金山 </span> 
+        </div> 
+       </div> 
+      </div> 
+      <div id="profile-details" class="hidden p-4 pt-0 border-t border-gray-100"> 
+       <div class="space-y-3"> 
+        <div class="flex justify-between items-center py-2 border-b border-gray-50"> 
+         <span class="text-textSecondary"> 出生年月日 </span> 
+         <div class="flex items-center"> 
+          <span> 1990-05-02 </span> 
+          <button class="ml-2 text-gray-400 hover:text-primary transition-colors"> <i class="fas fa-chevron-right text-xs"> </i> </button> 
+         </div> 
+        </div> 
+        <div class="flex justify-between items-center py-2 border-b border-gray-50"> 
+         <span class="text-textSecondary"> 性别 </span> 
+         <div class="flex items-center"> 
+          <span> 男性 </span> 
+          <button class="ml-2 text-gray-400 hover:text-primary transition-colors"> <i class="fas fa-chevron-right text-xs"> </i> </button> 
+         </div> 
+        </div> 
+        <div class="flex justify-between items-center py-2 border-b border-gray-50"> 
+         <span class="text-textSecondary"> 血型 </span> 
+         <div class="flex items-center"> 
+          <span> A型 </span> 
+          <button class="ml-2 text-gray-400 hover:text-primary transition-colors"> <i class="fas fa-chevron-right text-xs"> </i> </button> 
+         </div> 
+        </div> 
+        <div class="flex justify-between items-center py-2 border-b border-gray-50"> 
+         <span class="text-textSecondary"> 所在地 </span> 
+         <div class="flex items-center"> 
+          <span> 美国，旧金山 </span> 
+          <button class="ml-2 text-gray-400 hover:text-primary transition-colors"> <i class="fas fa-chevron-right text-xs"> </i> </button> 
+         </div> 
+        </div> 
+        <div class="flex justify-between items-center py-2 border-b border-gray-50"> 
+         <span class="text-textSecondary"> 练习方式偏好 </span> 
+         <div class="flex items-center"> 
+          <span> 太极入门，穴位按摩 </span> 
+          <button class="ml-2 text-gray-400 hover:text-primary transition-colors"> <i class="fas fa-chevron-right text-xs"> </i> </button> 
+         </div> 
+        </div> 
+        <div class="flex justify-between items-center py-2"> 
+         <span class="text-textSecondary"> 宗教文化偏好 </span> 
+         <div class="flex items-center"> 
+          <span> 无特定要求 </span> 
+          <button class="ml-2 text-gray-400 hover:text-primary transition-colors"> <i class="fas fa-chevron-right text-xs"> </i> </button> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] g7h_我的页面:健康档案卡片 -- 包含可展开/收起的健康档案信息，包括年龄、性别、血型、所在地、练习方式偏好和宗教文化偏好 --> 
+     <!-- [MODULE] i9j_我的页面:健康目标管理卡片 --> 
+     <div class="bg-white rounded-xl shadow-sm mb-5 p-4"> 
+      <h2 class="font-medium text-lg mb-4"> 我的健康目标 </h2> 
+      <div class="flex flex-wrap gap-2"> 
+       <button class="goal-btn px-4 py-2 rounded-full text-sm border border-gray-200 hover:border-primary transition-colors"> 日常养生 </button> 
+       <button class="goal-btn px-4 py-2 rounded-full text-sm bg-primary text-white"> 体重管理 </button> 
+       <button class="goal-btn px-4 py-2 rounded-full text-sm border border-gray-200 hover:border-primary transition-colors"> 改善体质 </button> 
+       <button class="goal-btn px-4 py-2 rounded-full text-sm bg-primary text-white"> 改善睡眠 </button> 
+       <button class="goal-btn px-4 py-2 rounded-full text-sm border border-gray-200 hover:border-primary transition-colors"> 改善情绪 </button> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] i9j_我的页面:健康目标管理卡片 -- 包含可选择的健康目标按钮，点击可切换选中状态 --> 
+     <!-- [MODULE] k2l_我的页面:过敏与禁忌卡片 --> 
+     <div class="bg-white rounded-xl shadow-sm mb-5 p-4"> 
+      <h2 class="font-medium text-lg mb-4"> 过敏与禁忌 </h2> 
+      <div class="flex flex-wrap gap-2 mb-4"> 
+       <div class="flex items-center bg-gray-100 rounded-full px-3 py-1.5"> 
+        <span class="text-sm"> 芒果 </span> 
+        <button class="ml-2 text-gray-500 hover:text-red-500 transition-colors"> <i class="fas fa-times-circle text-xs"> </i> </button> 
+       </div> 
+       <div class="flex items-center bg-gray-100 rounded-full px-3 py-1.5"> 
+        <span class="text-sm"> 花生 </span> 
+        <button class="ml-2 text-gray-500 hover:text-red-500 transition-colors"> <i class="fas fa-times-circle text-xs"> </i> </button> 
+       </div> 
+       <div class="flex items-center bg-gray-100 rounded-full px-3 py-1.5"> 
+        <span class="text-sm"> 牛奶 </span> 
+        <button class="ml-2 text-gray-500 hover:text-red-500 transition-colors"> <i class="fas fa-times-circle text-xs"> </i> </button> 
+       </div> 
+      </div> 
+      <button id="add-allergy" class="flex items-center text-primary text-sm hover:text-primary/80 transition-colors"> <i class="fas fa-plus-circle mr-1.5"> </i> <span> 添加过敏食物 </span> </button> 
+     </div> 
+     <!-- [/MODULE] k2l_我的页面:过敏与禁忌卡片 -- 包含过敏食物标签列表和添加过敏食物按钮 --> 
+     <!-- [MODULE] m4n_我的页面:设置与支持区 --> 
+     <div class="bg-white rounded-xl shadow-sm"> 
+      <ul class="divide-y divide-gray-100"> 
+       <li> <a href="javascript:void(0);" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-history text-primary w-5 text-center mr-3"> </i> 
+          <span> 扫描历史 </span> 
+         </div> <i class="fas fa-chevron-right text-gray-400 text-xs"> </i> </a> </li> 
+       <li> <a href="javascript:void(0);" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-heart text-primary w-5 text-center mr-3"> </i> 
+          <span> 我的收藏 </span> 
+         </div> <i class="fas fa-chevron-right text-gray-400 text-xs"> </i> </a> </li> 
+       <li> <a href="javascript:void(0);" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-bell text-primary w-5 text-center mr-3"> </i> 
+          <span> 通知设置 </span> 
+         </div> <i class="fas fa-chevron-right text-gray-400 text-xs"> </i> </a> </li> 
+       <li> <a href="javascript:void(0);" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-shield-alt text-primary w-5 text-center mr-3"> </i> 
+          <span> 隐私与数据 </span> 
+         </div> <i class="fas fa-chevron-right text-gray-400 text-xs"> </i> </a> </li> 
+       <li> <a href="javascript:void(0);" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-question-circle text-primary w-5 text-center mr-3"> </i> 
+          <span> 帮助与支持 </span> 
+         </div> <i class="fas fa-chevron-right text-gray-400 text-xs"> </i> </a> </li> 
+       <li> <a href="javascript:void(0);" class="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-user-plus text-primary w-5 text-center mr-3"> </i> 
+          <span> 邀请朋友 </span> 
+         </div> <i class="fas fa-chevron-right text-gray-400 text-xs"> </i> </a> </li> 
+      </ul> 
+     </div> 
+     <!-- [/MODULE] m4n_我的页面:设置与支持区 -- 包含扫描历史、我的收藏、通知设置、隐私与数据、帮助与支持和邀请朋友选项 --> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] c3d_我的页面 -- 包含个人档案、健康目标、过敏与禁忌和设置与支持区 --> 
+  </main> 
+  <!-- [/MODULE] a1b_主内容区域 --> 
+  <!-- [MODULE] o6p_底部导航栏 --> 
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50"> 
+   <div class="flex justify-around"> 
+    <a href="javascript:void(0);" class="flex flex-col items-center justify-center py-2 px-4 text-gray-500"> <i class="fas fa-camera text-lg"> </i> <span class="text-xs mt-1"> 扫描 </span> </a> 
+    <a href="javascript:void(0);" class="flex flex-col items-center justify-center py-2 px-4 text-gray-500"> <i class="fas fa-book text-lg"> </i> <span class="text-xs mt-1"> 日记 </span> </a> 
+    <a href="javascript:void(0);" class="flex flex-col items-center justify-center py-2 px-4 text-primary"> <i class="fas fa-user text-lg"> </i> <span class="text-xs mt-1"> 我的 </span> </a> 
+   </div> 
+  </nav> 
+  <!-- [/MODULE] o6p_底部导航栏 -- 包含扫描、日记和我的三个导航选项 --> 
+  <!-- [MODULE] q8r_编辑浮层 --> 
+  <div id="edit-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4"> 
+   <div class="bg-white rounded-xl w-full max-w-md max-h-[80vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0" id="modal-content"> 
+    <div class="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10"> 
+     <h3 class="font-medium text-lg" id="modal-title"> 编辑信息 </h3> 
+     <button id="close-modal" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times"> </i> </button> 
+    </div> 
+    <div class="p-4" id="modal-body"> 
+     <!-- 动态内容将在这里加载 --> 
+    </div> 
+    <div class="p-4 border-t border-gray-100 flex justify-end sticky bottom-0 bg-white z-10"> 
+     <button id="save-modal" class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary/90 transition-colors"> 保存 </button> 
+    </div> 
+   </div> 
+  </div> 
+  <!-- [/MODULE] q8r_编辑浮层 -- 用于在底部滑出的编辑浮层，包含标题、内容区域和保存按钮 --> 
+  <!-- [MODULE] s0t_添加过敏食物浮层 --> 
+  <div id="allergy-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4"> 
+   <div class="bg-white rounded-xl w-full max-w-md max-h-[80vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0" id="allergy-modal-content"> 
+    <div class="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10"> 
+     <h3 class="font-medium text-lg"> 添加过敏食物 </h3> 
+     <button id="close-allergy-modal" class="text-gray-500 hover:text-gray-700"> <i class="fas fa-times"> </i> </button> 
+    </div> 
+    <div class="p-4"> 
+     <div class="mb-4"> 
+      <label class="block text-sm font-medium text-gray-700 mb-1"> 食物名称 </label> 
+      <input type="text" id="allergy-input" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="输入过敏食物名称"> 
+     </div> 
+     <div> 
+      <p class="text-sm font-medium text-gray-700 mb-2"> 常见过敏原 </p> 
+      <div class="flex flex-wrap gap-2"> 
+       <button class="allergen-suggestion px-3 py-1.5 rounded-full text-sm bg-gray-100 hover:bg-gray-200 transition-colors"> 牛奶 </button> 
+       <button class="allergen-suggestion px-3 py-1.5 rounded-full text-sm bg-gray-100 hover:bg-gray-200 transition-colors"> 鸡蛋 </button> 
+       <button class="allergen-suggestion px-3 py-1.5 rounded-full text-sm bg-gray-100 hover:bg-gray-200 transition-colors"> 花生 </button> 
+       <button class="allergen-suggestion px-3 py-1.5 rounded-full text-sm bg-gray-100 hover:bg-gray-200 transition-colors"> 坚果 </button> 
+       <button class="allergen-suggestion px-3 py-1.5 rounded-full text-sm bg-gray-100 hover:bg-gray-200 transition-colors"> 海鲜 </button> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="p-4 border-t border-gray-100 flex justify-end sticky bottom-0 bg-white z-10"> 
+     <button id="save-allergy" class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary/90 transition-colors"> 添加 </button> 
+    </div> 
+   </div> 
+  </div> 
+  <!-- [/MODULE] s0t_添加过敏食物浮层 -- 用于添加过敏食物的浮层，包含输入框、常见过敏原建议和添加按钮 --> 
+  <!-- [MODULE] u2v_Toast提示 --> 
+  <div id="toast" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-4 py-2 rounded-lg text-sm opacity-0 transition-opacity duration-300 flex items-center"> 
+   <i class="fas fa-check-circle mr-2"> </i> 
+   <span id="toast-message"> 操作成功 </span> 
+  </div> 
+  <!-- [/MODULE] u2v_Toast提示 -- 用于显示操作结果的Toast提示 -->  
+  <!-- [/MODULE] --> 
+  <!-- [JSMOD] w4x_健康档案卡片交互 --> 
+  <script id="profile-card-script">document.addEventListener('DOMContentLoaded', function () {
+  // 健康档案卡片展开/收起功能
+  var toggleProfileBtn = document.getElementById('toggle-profile');
+  var profileDetails = document.getElementById('profile-details');
+  var profileSummary = document.getElementById('profile-summary');
+  var chevronIcon = toggleProfileBtn.querySelector('i');
+  var profileExpanded = false;
+  toggleProfileBtn.addEventListener('click', function () {
+    profileExpanded = !profileExpanded;
+    if (profileExpanded) {
+      profileDetails.classList.remove('hidden');
+      chevronIcon.classList.add('rotate-180');
+    } else {
+      profileDetails.classList.add('hidden');
+      chevronIcon.classList.remove('rotate-180');
+    }
+  });
+  // 点击健康档案信息项显示编辑浮层
+  var profileItems = document.querySelectorAll('#profile-details span:not(.text-textSecondary)');
+  var editModal = document.getElementById('edit-modal');
+  var modalContent = document.getElementById('modal-content');
+  var modalTitle = document.getElementById('modal-title');
+  var modalBody = document.getElementById('modal-body');
+  var closeModal = document.getElementById('close-modal');
+  var saveModal = document.getElementById('save-modal');
+  profileItems.forEach(function (item) {
+    item.addEventListener('click', function () {
+      var fieldName = item.textContent.split('：')[0] || '信息';
+      modalTitle.textContent = "\u7F16\u8F91".concat(fieldName);
+
+      // 根据不同字段生成不同的编辑表单
+      if (fieldName === '性别') {
+        modalBody.innerHTML = "<div class=\"space-y-3\">\n                        <div class=\"flex items-center\">\n                            <input type=\"radio\" id=\"gender-male\" name=\"gender\" value=\"\u7537\u6027\" checked class=\"mr-2\">\n                            <label for=\"gender-male\">\u7537\u6027</label>\n                        </div>\n                        <div class=\"flex items-center\">\n                            <input type=\"radio\" id=\"gender-female\" name=\"gender\" value=\"\u5973\u6027\" class=\"mr-2\">\n                            <label for=\"gender-female\">\u5973\u6027</label>\n                        </div>\n                    </div>";
+      } else if (fieldName === '出生年月日') {
+        modalBody.innerHTML = "<input type=\"date\" value=\"1990-05-02\" class=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary\">";
+      } else if (fieldName === '血型') {
+        modalBody.innerHTML = "<select class=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary\">\n                        <option value=\"A\u578B\" selected>A\u578B</option>\n                        <option value=\"B\u578B\">B\u578B</option>\n                        <option value=\"AB\u578B\">AB\u578B</option>\n                        <option value=\"O\u578B\">O\u578B</option>\n                        <option value=\"\u672A\u77E5\">\u672A\u77E5</option>\n                    </select>";
+      } else {
+        modalBody.innerHTML = "<input type=\"text\" value=\"".concat(item.textContent.split('：')[1] || item.textContent, "\" class=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary\">");
+      }
+
+      // 显示浮层
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+
+      // 添加动画效果
+      setTimeout(function () {
+        modalContent.classList.remove('scale-95', 'opacity-0');
+        modalContent.classList.add('scale-100', 'opacity-100');
+      }, 10);
+    });
+  });
+  // 关闭编辑浮层
+  closeModal.addEventListener('click', closeEditModal);
+  function closeEditModal() {
+    modalContent.classList.remove('scale-100', 'opacity-100');
+    modalContent.classList.add('scale-95', 'opacity-0');
+    setTimeout(function () {
+      editModal.classList.remove('flex');
+      editModal.classList.add('hidden');
+    }, 300);
+  }
+  // 保存编辑内容
+  saveModal.addEventListener('click', function () {
+    closeEditModal();
+    showToast('信息已更新');
+  });
+});</script> 
+  <!-- [/JSMOD] w4x_健康档案卡片交互 -- 处理健康档案卡片的展开/收起功能和信息项的编辑功能 --> 
+  <!-- [JSMOD] y6z_健康目标管理交互 --> 
+  <script id="health-goals-script">document.addEventListener('DOMContentLoaded', function () {
+  // 健康目标按钮切换选中状态
+  var goalButtons = document.querySelectorAll('.goal-btn');
+  goalButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('bg-primary')) {
+        btn.classList.remove('bg-primary', 'text-white');
+        btn.classList.add('border', 'border-gray-200', 'hover:border-primary');
+      } else {
+        btn.classList.add('bg-primary', 'text-white');
+        btn.classList.remove('border', 'border-gray-200', 'hover:border-primary');
+      }
+      showToast('目标已更新');
+    });
+  });
+});</script> 
+  <!-- [/JSMOD] y6z_健康目标管理交互 -- 处理健康目标按钮的选中状态切换 --> 
+  <!-- [JSMOD] a8b_过敏与禁忌交互 --> 
+  <script id="allergy-script">document.addEventListener('DOMContentLoaded', function () {
+  // 添加过敏食物浮层控制
+  var addAllergyBtn = document.getElementById('add-allergy');
+  var allergyModal = document.getElementById('allergy-modal');
+  var allergyModalContent = document.getElementById('allergy-modal-content');
+  var closeAllergyModal = document.getElementById('close-allergy-modal');
+  var saveAllergy = document.getElementById('save-allergy');
+  var allergyInput = document.getElementById('allergy-input');
+  var allergenSuggestions = document.querySelectorAll('.allergen-suggestion');
+  var allergyList = document.querySelector('#k2l_我的页面\\:过敏与禁忌卡片 .flex.flex-wrap.gap-2.mb-4');
+  addAllergyBtn.addEventListener('click', function () {
+    allergyModal.classList.remove('hidden');
+    allergyModal.classList.add('flex');
+    allergyInput.focus();
+    setTimeout(function () {
+      allergyModalContent.classList.remove('scale-95', 'opacity-0');
+      allergyModalContent.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  });
+  function closeAllergyModalFunc() {
+    allergyModalContent.classList.remove('scale-100', 'opacity-100');
+    allergyModalContent.classList.add('scale-95', 'opacity-0');
+    setTimeout(function () {
+      allergyModal.classList.remove('flex');
+      allergyModal.classList.add('hidden');
+      allergyInput.value = '';
+    }, 300);
+  }
+  closeAllergyModal.addEventListener('click', closeAllergyModalFunc);
+
+  // 选择常见过敏原
+  allergenSuggestions.forEach(function (suggestion) {
+    suggestion.addEventListener('click', function () {
+      allergyInput.value = suggestion.textContent;
+    });
+  });
+
+  // 保存过敏食物
+  saveAllergy.addEventListener('click', function () {
+    var allergyName = allergyInput.value.trim();
+    if (allergyName) {
+      // 创建新的过敏食物标签
+      var allergyTag = document.createElement('div');
+      allergyTag.className = 'flex items-center bg-gray-100 rounded-full px-3 py-1.5';
+      allergyTag.innerHTML = "<span class=\"text-sm\">".concat(allergyName, "</span>\n                <button class=\"ml-2 text-gray-500 hover:text-red-500 transition-colors remove-allergy\">\n                    <i class=\"fas fa-times-circle text-xs\"></i>\n                </button>");
+      allergyList.appendChild(allergyTag);
+
+      // 添加删除功能
+      var removeBtn = allergyTag.querySelector('.remove-allergy');
+      removeBtn.addEventListener('click', function () {
+        allergyTag.remove();
+        showToast('已移除过敏食物');
+      });
+      closeAllergyModalFunc();
+      showToast('过敏食物已添加');
+    }
+  });
+
+  // 已添加过敏食物的删除功能
+  var removeAllergyBtns = document.querySelectorAll('.remove-allergy');
+  removeAllergyBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var tag = btn.closest('div');
+      tag.remove();
+      showToast('已移除过敏食物');
+    });
+  });
+});</script> 
+  <!-- [/JSMOD] a8b_过敏与禁忌交互 -- 处理过敏食物的添加、删除功能和常见过敏原的选择 --> 
+  <!-- [JSMOD] c1d_Toast提示功能 --> 
+  <script id="toast-script">document.addEventListener('DOMContentLoaded', function () {
+  // Toast提示功能
+  var toast = document.getElementById('toast');
+  var toastMessage = document.getElementById('toast-message');
+  var toastTimeout;
+  window.showToast = function (message) {
+    toastMessage.textContent = message;
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(function () {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0');
+    }, 2000);
+  };
+});</script> 
+  <!-- [/JSMOD] c1d_Toast提示功能 -- 提供显示操作结果的Toast提示功能 --> 
+ </body>
+</html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>
+   健康日记 - 个人健康管理
+  </title> 
+  <script src="../javascript/reload.js">
+  </script> 
+  <script src="./1975819050403495936/resource_1879410000.js">
+  </script> 
+  <link href="./1975819050403495936/all.min.css" rel="stylesheet"> 
+  <script src="./1975819050403495936/echarts.min.js">
+  </script> 
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        sleep: '#9D8DF1',
+        diet: '#6A8D73',
+        energy: '#FF9F43',
+        mood: '#74B9FF',
+        background: '#FDFDFD',
+        card: '#FFFFFF',
+        text: '#1C1C1E',
+        textLight: '#8A8A8E'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        'card': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'button': '0 2px 8px rgba(106, 141, 115, 0.3)'
+      }
+    }
+  }
+};
+  </script> 
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .herbal-scroll {
+                scroll-snap-type: x mandatory;
+            }
+            .herbal-item {
+                scroll-snap-align: start;
+            }
+        }
+  </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-background text-text min-h-screen font-sans"> 
+  <!-- [MODULE] a1b_主内容区域 --> 
+  <div class="min-h-screen flex flex-col"> 
+   <!-- [MODULE] c3d_页面内容 --> 
+   <div class="flex-1 overflow-y-auto pb-20"> 
+    <!-- [MODULE] e5f_页面标题区 --> 
+    <div class="px-4 pt-6 pb-4 flex justify-between items-center"> 
+     <div> 
+      <h1 class="text-[clamp(1.5rem,5vw,1.75rem)] font-semibold"> 健康日记 </h1> 
+      <p class="text-textLight text-sm mt-1"> 您的每日平衡之路 </p> 
+     </div> 
+     <div class="relative"> 
+      <button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-button transition-transform hover:scale-105" id="camera-button"> <i class="fas fa-camera"> </i> </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] e5f_页面标题区 -- 包含页面标题"健康日记"和副标题"您的每日平衡之路"，右上角有扫描食物相机图标 --> 
+    <!-- [MODULE] g7h_我的体质卡片 --> 
+    <div class="px-4 pb-4"> 
+     <div class="bg-card rounded-xl shadow-card p-5 card-hover cursor-pointer" id="constitution-card"> 
+      <a class="yt-a-defalut-link flex justify-between items-start mb-4" custom-a="true" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=2&amp;pageType=app&amp;uuid=1975840619834114048&amp;appName=Wei Way AI" href="javascript:void(0);" is-add="false" is-page="true" onclick="ytCustomLinkNavigation()" style="display: inline; padding: 0px; border: 0px; box-shadow: none;" target="_top"> 
+       <div class="flex justify-between items-start mb-4" data-selectorname="#id-iuyr0" style=""> 
+        <div class="flex items-center"> 
+         <div class="bg-primary/10 p-3 rounded-lg text-primary mr-3"> 
+          <i class="fas fa-dna text-xl"> </i> 
+         </div> 
+         <div> 
+          <h2 class="text-lg font-semibold" style=""> 我的体质 </h2> 
+          <p class="text-textLight text-sm mt-1"> 平和木型 • 平衡状态 </p> 
+         </div> 
+        </div> 
+        <i class="fas fa-chevron-right text-textLight"> </i> 
+       </div> </a> 
+      <div class="mb-4"> 
+       <div class="flex flex-wrap gap-2 mb-4"> 
+        <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs"> 金牛座 </span> 
+        <span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs"> 金运太过 </span> 
+        <span class="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-xs"> 木气平和 </span> 
+       </div> 
+      </div> 
+      <button class="w-full py-2.5 bg-primary/10 text-primary rounded-lg text-sm font-medium transition-colors hover:bg-primary/20"> 查看完整报告 </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] g7h_我的体质卡片 -- 包含体质信息，显示体质ID"平和木型 • 平衡状态"，先天分析标签，能量趋势折线图和"查看完整报告"按钮，点击卡片进入体质详情页 --> 
+    <!-- [MODULE] i9j_我的饮食卡片 --> 
+    <div class="px-4 pb-4"> 
+     <div class="bg-card rounded-xl shadow-card p-5 card-hover cursor-pointer" id="nutrition-card"> 
+      <a class="yt-a-defalut-link flex justify-between items-start mb-4" custom-a="true" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=1&amp;pageType=app&amp;uuid=1975842388140097536&amp;appName=Wei Way AI" href="javascript:void(0);" is-add="true" is-page="true" onclick="ytCustomLinkNavigation()" style="display: inline; padding: 0px; border: 0px; box-shadow: none;" target="_top"> 
+       <div class="flex justify-between items-start mb-4" data-selectorname="#id-9poop" style=""> 
+        <div class="flex items-center"> 
+         <div class="bg-diet/10 p-3 rounded-lg text-diet mr-3"> 
+          <i class="fas fa-utensils text-xl"> </i> 
+         </div> 
+         <div> 
+          <h2 class="text-lg font-semibold"> 我的饮食 </h2> 
+          <p class="text-textLight text-sm mt-1"> 今日已记录 2/3 餐 </p> 
+         </div> 
+        </div> 
+        <i class="fas fa-chevron-right text-textLight"> </i> 
+       </div> </a> 
+      <div class="mb-4"> 
+       <div class="grid grid-cols-3 gap-2 mb-4"> 
+        <button class="py-2 bg-green-50 text-green-700 rounded-lg text-sm font-medium transition-colors hover:bg-green-100"> 早餐 </button> 
+        <button class="py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium transition-colors hover:bg-blue-100"> 午餐 </button> 
+        <button class="py-2 bg-gray-100 text-textLight rounded-lg text-sm font-medium transition-colors hover:bg-gray-200"> 晚餐 </button> 
+       </div> 
+       <div class="bg-amber-50 p-3 rounded-lg mb-4"> 
+        <p class="text-amber-800 text-sm flex items-start"> <i class="fas fa-lightbulb mr-2 mt-1 text-amber-500"> </i> <span> 2小时后用餐：建议选择温热食物以促进消化 </span> </p> 
+       </div> 
+      </div> 
+      <div class="grid grid-cols-2 gap-2"> 
+       <button class="py-2.5 bg-diet text-white rounded-lg text-sm font-medium transition-colors hover:bg-diet/90 flex items-center justify-center"> <i class="fas fa-camera mr-2"></i> 扫描食物 </button> 
+       <button class="py-2.5 bg-white border border-gray-200 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50"> 查看食谱 </button> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] i9j_我的饮食卡片 -- 包含饮食记录功能，显示"今日已记录 2/3 餐"状态，有早餐、午餐、晚餐快速记录按钮，子午流注提醒，以及"扫描食物"和"查看食谱"按钮，点击卡片进入饮食详情页 --> 
+    <!-- [MODULE] k0k_我的草本卡片 --> 
+    <div class="px-4 pb-4"> 
+     <div class="bg-card rounded-xl shadow-card p-5 card-hover cursor-pointer" id="herbal-card"> 
+      <a class="yt-a-defalut-link flex justify-between items-start mb-4" custom-a="true" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=1&amp;pageType=app&amp;uuid=1975843643671445504&amp;appName=Wei Way AI" href="javascript:void(0);" is-add="true" is-page="true" onclick="ytCustomLinkNavigation()" style="display: inline; padding: 0px; border: 0px; box-shadow: none;" target="_top"> 
+       <div class="flex justify-between items-start mb-4" data-selectorname="#id-jwlvx" style=""> 
+        <div class="flex items-center"> 
+         <div class="bg-green-100 p-3 rounded-lg text-green-600 mr-3"> 
+          <i class="fas fa-leaf text-xl"> </i> 
+         </div> 
+         <div> 
+          <h2 class="text-lg font-semibold"> 我的草本 </h2> 
+          <p class="text-textLight text-sm mt-1"> 您的茶饮：菊花茶 • 平和体质 </p> 
+         </div> 
+        </div> 
+        <i class="fas fa-chevron-right text-textLight"> </i> 
+       </div> </a> 
+      <div class="mb-4"> 
+       <p class="text-sm text-textLight mb-3"> 为您的体质推荐： </p> 
+       <div class="overflow-x-auto scrollbar-hide mb-4"> 
+        <div class="flex space-x-3 herbal-scroll pb-2" style="width: 100%"> 
+         <div class="herbal-item min-w-[100px] bg-gray-50 rounded-lg overflow-hidden"> 
+          <img alt="菊花茶" class="w-full h-20 object-cover" src="./1975819050403495936/d5b12196350ca27ca5ebd9fe34593fb1.png"> 
+          <div class="p-2 text-center"> 
+           <p class="text-xs font-medium"> 菊花茶 </p> 
+           <p class="text-xs text-textLight"> 清热明目 </p> 
+          </div> 
+         </div> 
+         <div class="herbal-item min-w-[100px] bg-gray-50 rounded-lg overflow-hidden"> 
+          <img alt="姜茶" class="w-full h-20 object-cover" src="./1975819050403495936/54d0cdf96c13d138180b04eb76bbed0c.png"> 
+          <div class="p-2 text-center"> 
+           <p class="text-xs font-medium"> 姜茶 </p> 
+           <p class="text-xs text-textLight"> 温暖驱寒 </p> 
+          </div> 
+         </div> 
+         <div class="herbal-item min-w-[100px] bg-gray-50 rounded-lg overflow-hidden"> 
+          <img alt="甘草茶" class="w-full h-20 object-cover" src="./1975819050403495936/b72396b8afeb0da7995f42fc40e13207.png"> 
+          <div class="p-2 text-center"> 
+           <p class="text-xs font-medium"> 甘草茶 </p> 
+           <p class="text-xs text-textLight"> 平衡调和 </p> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="bg-blue-50 rounded-lg overflow-hidden flex items-center p-2"> 
+        <img alt="了解姜的功效" class="w-20 h-14 object-cover rounded mr-3" src="./1975819050403495936/02ca65ca77dad2dac75b313b3d4d6130.png"> 
+        <div class="flex-1 min-w-0"> 
+         <p class="text-xs font-medium truncate"> 了解姜的健康益处 </p> 
+         <p class="text-xs text-textLight"> 2:45 分钟视频 </p> 
+        </div> 
+        <i class="fas fa-play-circle text-primary"> </i> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] k0k_我的草本卡片 -- 包含草本养生信息，显示"您的茶饮：菊花茶 • 平和体质"状态，横向滚动展示推荐草本产品，有草本知识视频入口，点击卡片进入草本详情页 --> 
+    <!-- [MODULE] m2n_我的能量卡片 --> 
+    <div class="px-4 pb-4"> 
+     <div class="bg-card rounded-xl shadow-card p-5 card-hover cursor-pointer" id="energy-card"> 
+      <a class="yt-a-defalut-link flex justify-between items-start mb-4" custom-a="true" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=1&amp;pageType=app&amp;uuid=1975846917292163072&amp;appName=Wei Way AI" href="javascript:void(0);" is-add="true" is-page="true" onclick="ytCustomLinkNavigation()" style="display: inline; padding: 0px; border: 0px; box-shadow: none;" target="_top"> 
+       <div class="flex justify-between items-start mb-4" data-selectorname="#id-pp1g1" style="left:1px;position:relative"> 
+        <div class="flex items-center"> 
+         <div class="bg-energy/10 p-3 rounded-lg text-energy mr-3"> 
+          <i class="fas fa-bolt text-xl"> </i> 
+         </div> 
+         <div> 
+          <h2 class="text-lg font-semibold"> 我的能量 </h2> 
+          <p class="text-textLight text-sm mt-1"> 5分钟太极 • 今日推荐 </p> 
+         </div> 
+        </div> 
+        <i class="fas fa-chevron-right text-textLight"> </i> 
+       </div> </a> 
+      <div class="mb-4"> 
+       <div class="space-y-3 mb-4"> 
+        <div class="flex items-center justify-between p-3 bg-orange-50 rounded-lg"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-spa text-orange-500 mr-3 text-lg"> </i> 
+          <div> 
+           <p class="text-sm font-medium"> 太极 </p> 
+           <p class="text-xs text-textLight"> 5分钟 • 初级 </p> 
+          </div> 
+         </div> 
+         <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs"> 推荐 </span> 
+        </div> 
+        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-hand-sparkles text-blue-500 mr-3 text-lg"> </i> 
+          <div> 
+           <p class="text-sm font-medium"> 穴位按摩 </p> 
+           <p class="text-xs text-textLight"> 3分钟 • 随时随地 </p> 
+          </div> 
+         </div> 
+         <i class="fas fa-lock text-textLight text-sm"> </i> 
+        </div> 
+        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg"> 
+         <div class="flex items-center"> 
+          <i class="fas fa-wind text-purple-500 mr-3 text-lg"> </i> 
+          <div> 
+           <p class="text-sm font-medium"> 呼吸练习 </p> 
+           <p class="text-xs text-textLight"> 2分钟 • 所有级别 </p> 
+          </div> 
+         </div> 
+         <i class="fas fa-lock text-textLight text-sm"> </i> 
+        </div> 
+       </div> 
+       <div class="bg-primary/5 p-3 rounded-lg"> 
+        <p class="text-sm text-text italic flex items-start"> <i class="fas fa-quote-left text-primary mr-2 mt-1"> </i> <span> 针对您的压力状况，建议尝试前臂内侧的"内关"穴位按摩 </span> </p> 
+       </div> 
+      </div> 
+      <button class="w-full py-2.5 bg-energy text-white rounded-lg text-sm font-medium transition-colors hover:bg-energy/90"> 开始练习 </button> 
+     </div> 
+    </div> 
+    <!-- [/MODULE] m2n_我的能量卡片 -- 包含能量运动功能，显示"5分钟太极 • 今日推荐"状态，列出太极、穴位按摩、呼吸练习选项，有个性化推荐，以及"开始练习"按钮，点击卡片进入能量详情页 --> 
+    <!-- [MODULE] o3p_我的顾问卡片 --> 
+    <div class="px-4 pb-6"> 
+    </div> 
+    <!-- [/MODULE] o3p_我的顾问卡片 -- 包含专家咨询功能，显示"附近有3位顾问 • 可预约"状态，展示顾问信息，有快速预约入口，以及"寻找专家"和"预约通话"按钮，点击卡片进入顾问详情页 --> 
+   </div> 
+   <!-- [/MODULE] c3d_页面内容 --> 
+   <!-- [MODULE] q4r_底部导航栏 --> 
+   <div class="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-[#F5F5F7] to-[#FDFDFD] shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-10"> 
+    <div class="grid grid-cols-3 h-16"> 
+     <!-- 扫描 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-camera text-lg"> </i> <span class="text-xs mt-1"> 扫描 </span> </a> 
+     <!-- 日记 --> 
+     <a class="flex flex-col items-center justify-center text-primary" href="javascript:void(0);"> <i class="fas fa-book-open text-lg"> </i> <span class="text-xs mt-1 font-medium"> 日记 </span> </a> 
+     <!-- 我的 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-user text-lg"> </i> <span class="text-xs mt-1"> 我的 </span> </a> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] q4r_底部导航栏 -- 包含今日概览、健康日记、我的计划、我的成长四个导航项，当前"健康日记"标签处于高亮选中状态 --> 
+  </div> 
+  <!-- [/MODULE] a1b_主内容区域 --> 
+  <!-- [JSMOD] s5t_体质趋势图表 --> 
+  <script id="constitution-chart-script">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 初始化体质趋势图表
+  var chartDom = document.getElementById('constitution-chart');
+  var myChart = echarts.init(chartDom);
+  var option = {
+    grid: {
+      top: '5%',
+      right: '5%',
+      bottom: '5%',
+      left: '0%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+      axisLine: {
+        show: false
+      },
+      axisTick: {
+        show: false
+      },
+      axisLabel: {
+        fontSize: 10,
+        color: '#8A8A8E'
+      }
+    },
+    yAxis: {
+      type: 'value',
+      min: 0,
+      max: 100,
+      splitLine: {
+        lineStyle: {
+          color: '#f2f2f2'
+        }
+      },
+      axisLine: {
+        show: false
+      },
+      axisTick: {
+        show: false
+      },
+      axisLabel: {
+        show: false
+      }
+    },
+    series: [{
+      data: [65, 59, 80, 81, 56, 55, 70],
+      type: 'line',
+      smooth: true,
+      lineStyle: {
+        width: 2,
+        color: '#6A8D73'
+      },
+      itemStyle: {
+        color: '#6A8D73',
+        size: 4
+      },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+          offset: 0,
+          color: 'rgba(106, 141, 115, 0.3)'
+        }, {
+          offset: 1,
+          color: 'rgba(106, 141, 115, 0)'
+        }])
+      },
+      symbol: 'circle'
+    }]
+  };
+  myChart.setOption(option);
+  // 监听窗口大小变化，调整图表大小
+  window.addEventListener('resize', function () {
+    myChart.resize();
+  });
+});
+  </script> 
+  <!-- [/JSMOD] s5t_体质趋势图表 --> 
+  <!-- [JSMOD] u6v_卡片交互 --> 
+  <script id="card-interactions">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 为各个卡片添加点击事件
+  var constitutionCard = document.getElementById('constitution-card');
+  var nutritionCard = document.getElementById('nutrition-card');
+  var herbalCard = document.getElementById('herbal-card');
+  var energyCard = document.getElementById('energy-card');
+  if (constitutionCard) {
+    constitutionCard.addEventListener('click', function () {
+      alert('进入体质详情页');
+    });
+  }
+  if (nutritionCard) {
+    nutritionCard.addEventListener('click', function () {
+      alert('进入饮食详情页');
+    });
+  }
+  if (herbalCard) {
+    herbalCard.addEventListener('click', function () {
+      alert('进入草本详情页');
+    });
+  }
+  if (energyCard) {
+    energyCard.addEventListener('click', function () {
+      alert('进入能量详情页');
+    });
+  }
+  // 为相机扫描按钮添加点击事件
+  var cameraButton = document.getElementById('camera-button');
+  if (cameraButton) {
+    cameraButton.addEventListener('click', function () {
+      alert('启动食物扫描功能');
+    });
+  }
+});
+  </script> 
+  <!-- [/JSMOD] u6v_卡片交互 --> 
+  <!-- [JSMOD] w7w_导航栏交互 --> 
+  <script id="navigation-interaction">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有导航项
+  var navItems = document.querySelectorAll('.q4r_底部导航栏 a');
+  // 为每个导航项添加点击事件
+  navItems.forEach(function (item, index) {
+    item.addEventListener('click', function () {
+      // 移除所有导航项的选中状态
+      navItems.forEach(function (nav) {
+        nav.classList.remove('text-primary');
+        nav.classList.add('text-textLight');
+      });
+      // 设置当前导航项为选中状态
+      item.classList.remove('text-textLight');
+      item.classList.add('text-primary');
+      var pages = ['今日概览', '健康日记', '我的计划', '我的成长'];
+      console.log("切换到".concat(pages[index], "页面"));
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] w7w_导航栏交互 -->   
+ </body>
+</html>

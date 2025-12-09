@@ -1,0 +1,16 @@
+
+.content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+}
+.page-list {
+		width: 100%;
+		padding: 0.625rem;
+}
+.page-item {
+		padding: 0.625rem;
+		border-bottom: 1px solid #eee;
+		background-color: #fff;
+}

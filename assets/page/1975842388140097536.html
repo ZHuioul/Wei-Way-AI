@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+ <head> 
+  <meta charset="utf-8"> 
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"> 
+  <title>
+   健康日记 - 我的饮食
+  </title> 
+  <script src="../javascript/reload.js">
+  </script> 
+  <script src="./1975842388140097536/resource_6133010000.js">
+  </script> 
+  <link href="./1975842388140097536/all.min.css" rel="stylesheet"> 
+  <script src="./1975842388140097536/echarts.min.js">
+  </script> 
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#6A8D73',
+        warm: '#FF9F43',
+        hot: '#EA5455',
+        neutral: '#6A8D73',
+        cool: '#74B9FF',
+        cold: '#9D8DF1',
+        background: '#FDFDFD',
+        card: '#FFFFFF',
+        text: '#1C1C1E',
+        textLight: '#8A8A8E'
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        'card': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'button': '0 2px 8px rgba(106, 141, 115, 0.3)'
+      }
+    }
+  }
+};
+  </script> 
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .food-card-empty {
+                border: 2px dashed #E5E7EB;
+                border-radius: 12px;
+                transition: all 0.3s ease;
+            }
+            .food-card-empty:hover {
+                border-color: #6A8D73;
+                background-color: rgba(106, 141, 115, 0.05);
+            }
+            .toggle-switch {
+                position: relative;
+                display: inline-block;
+                width: 40px;
+                height: 22px;
+            }
+            .toggle-switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            .toggle-slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: .4s;
+                border-radius: 22px;
+            }
+            .toggle-slider:before {
+                position: absolute;
+                content: "";
+                height: 16px;
+                width: 16px;
+                left: 3px;
+                bottom: 3px;
+                background-color: white;
+                transition: .4s;
+                border-radius: 50%;
+            }
+            input:checked + .toggle-slider {
+                background-color: #6A8D73;
+            }
+            input:checked + .toggle-slider:before {
+                transform: translateX(18px);
+            }
+        }
+  </style>
+  <style>
+    ::-webkit-scrollbar {
+        width: 0px;
+    }
+</style> 
+ </head> 
+ <body class="bg-gradient-to-b from-background to-[#F5F5F7] text-text min-h-screen font-sans"> 
+  <!-- [MODULE] a1b_主内容区域 --> 
+  <div class="min-h-screen flex flex-col"> 
+   <!-- [MODULE] c3d_页面内容 --> 
+   <div class="flex-1 overflow-y-auto pb-20"> 
+    <!-- [MODULE] e5f_固定顶栏 --> 
+    <div class="sticky top-0 z-10 bg-white shadow-sm px-4 py-3 flex justify-between items-center"> 
+     <h1 class="text-xl font-semibold"> 我的饮食 </h1> 
+     <button class="flex items-center bg-primary text-white px-4 py-2 rounded-full shadow-button transition-transform hover:scale-105"> <i class="fas fa-camera mr-2"> </i> <a class="yt-a-defalut-link flex" custom-a="true" custom-href="w=393&amp;h=852&amp;appuuid=1996865259960270848&amp;version=1&amp;pageType=app&amp;uuid=1975899040990101504&amp;appName=Wei Way AI" href="javascript:void(0);" is-add="true" is-page="true" onclick="ytCustomLinkNavigation()" style="display: inline; padding: 0px; border: 0px; box-shadow: none;" target="_top"> <span data-selectorname="#id-61lt0" style=""> 扫描食物 </span> </a> </button> 
+    </div> 
+    <!-- [/MODULE] e5f_固定顶栏 -- 包含页面标题"我的饮食"和右侧"扫描食物"按钮，按钮使用品牌绿色，带有相机图标 --> 
+    <!-- [MODULE] f6g_今日日志区域 --> 
+    <div class="px-4 py-5"> 
+     <!-- [MODULE] g7h_今日饮食标题 --> 
+     <div class="flex justify-between items-center mb-4"> 
+      <h2 class="text-lg font-semibold"> 今日饮食 </h2> 
+      <button class="text-primary text-sm font-medium flex items-center"> <i class="fas fa-plus-circle mr-1"> </i> <span> 添加记录 </span> </button> 
+     </div> 
+     <!-- [/MODULE] g7h_今日饮食标题 -- 包含"今日饮食"标题和右侧"添加记录"按钮 --> 
+     <!-- [MODULE] h8i_饮食时间线卡片列表 --> 
+     <div class="space-y-4"> 
+      <!-- 早餐卡片 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="p-4 border-b border-gray-100"> 
+        <div class="flex justify-between items-center mb-3"> 
+         <div class="flex items-center"> 
+          <div class="bg-amber-100 p-2 rounded-lg text-amber-600 mr-3"> 
+           <i class="fas fa-coffee"> </i> 
+          </div> 
+          <h3 class="font-medium"> 早餐 </h3> 
+         </div> 
+         <span class="text-xs text-textLight"> 08:30 </span> 
+        </div> 
+        <div class="flex flex-wrap gap-2 mb-3"> 
+         <span class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs"> 温性 </span> 
+         <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"> 350 卡路里 </span> 
+        </div> 
+        <div class="flex items-center justify-between"> 
+         <div class="flex -space-x-2"> 
+          <img alt="馒头" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="./1975842388140097536/f1d4a17551146b52458a2e44e805910b.png"> 
+          <img alt="豆浆" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="./1975842388140097536/7dd4750c80a29c08eba29d3233447ffc.png"> 
+          <img alt="鸡蛋" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="./1975842388140097536/8c71fc262df376893f8a32466ba2711a.png"> 
+         </div> 
+         <button class="text-textLight hover:text-primary transition-colors"> <i class="fas fa-ellipsis-h"> </i> </button> 
+        </div> 
+       </div> 
+       <div class="p-3 bg-gray-50 flex justify-between items-center text-xs"> 
+        <span class="text-textLight"> 3种食物 • 营养均衡 </span> 
+        <button class="text-primary font-medium"> 查看详情 </button> 
+       </div> 
+      </div> 
+      <!-- 午餐卡片 --> 
+      <div class="bg-card rounded-xl shadow-card overflow-hidden card-hover"> 
+       <div class="p-4 border-b border-gray-100"> 
+        <div class="flex justify-between items-center mb-3"> 
+         <div class="flex items-center"> 
+          <div class="bg-red-100 p-2 rounded-lg text-red-600 mr-3"> 
+           <i class="fas fa-utensils"> </i> 
+          </div> 
+          <h3 class="font-medium"> 午餐 </h3> 
+         </div> 
+         <span class="text-xs text-textLight"> 12:15 </span> 
+        </div> 
+        <div class="flex flex-wrap gap-2 mb-3"> 
+         <span class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs"> 热性 </span> 
+         <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs"> 580 卡路里 </span> 
+        </div> 
+        <div class="flex items-center justify-between"> 
+         <div class="flex -space-x-2"> 
+          <img alt="米饭" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="./1975842388140097536/a8f6f16d8459e5d5deff9ac061206519.png"> 
+          <img alt="炒青菜" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="./1975842388140097536/0b3877e89e99d31422054e50e457e69e.png"> 
+          <img alt="红烧肉" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="./1975842388140097536/f38861b46e7f26fcc36b5eaae1020d04.png"> 
+          <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-textLight text-xs font-medium">
+            +1 
+          </div> 
+         </div> 
+         <button class="text-textLight hover:text-primary transition-colors"> <i class="fas fa-ellipsis-h"> </i> </button> 
+        </div> 
+       </div> 
+       <div class="p-3 bg-gray-50 flex justify-between items-center text-xs"> 
+        <span class="text-textLight"> 4种食物 • 蛋白质丰富 </span> 
+        <button class="text-primary font-medium"> 查看详情 </button> 
+       </div> 
+      </div> 
+      <!-- 晚餐卡片 - 空状态 --> 
+      <div class="food-card-empty p-8 flex flex-col items-center justify-center text-center cursor-pointer" id="dinner-empty-state"> 
+       <div class="bg-gray-100 p-3 rounded-full text-textLight mb-3"> 
+        <i class="fas fa-utensils text-xl"> </i> 
+       </div> 
+       <h3 class="text-base font-medium text-text mb-1"> 晚餐 </h3> 
+       <p class="text-textLight text-sm mb-4"> 尚未记录晚餐 </p> 
+       <button class="bg-primary text-white text-sm px-4 py-2 rounded-full hover:bg-primary/90 transition-colors"> 点击记录晚餐 </button> 
+      </div> 
+      <!-- 加餐卡片 - 空状态 --> 
+      <div class="food-card-empty p-6 flex flex-col items-center justify-center text-center cursor-pointer" id="snack-empty-state"> 
+       <div class="flex items-center justify-center w-full"> 
+        <div class="bg-gray-100 p-2 rounded-full text-textLight mr-3"> 
+         <i class="fas fa-apple-alt"> </i> 
+        </div> 
+        <h3 class="text-base font-medium text-text"> 加餐 </h3> 
+        <div class="ml-auto text-textLight text-sm"> 
+         <i class="fas fa-plus-circle"> </i> 
+        </div> 
+       </div> 
+       <p class="text-textLight text-sm mt-2"> 点击添加今日加餐 </p> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] h8i_饮食时间线卡片列表 -- 包含早餐、午餐、晚餐和加餐四个时间节点的卡片，早餐和午餐已有记录，晚餐和加餐为空状态设计，空状态使用灰色虚线框和提示文案 --> 
+    </div> 
+    <!-- [/MODULE] f6g_今日日志区域 --> 
+    <!-- [MODULE] i9j_饮食洞察区域 --> 
+    <div class="px-4 pb-6"> 
+     <!-- [MODULE] j0k_饮食分析标题 --> 
+     <h2 class="text-lg font-semibold mb-4"> 今日饮食分析 </h2> 
+     <!-- [/MODULE] j0k_饮食分析标题 -- 包含"今日饮食分析"标题 --> 
+     <!-- [MODULE] k1l_环形图与AI解读 --> 
+     <div class="bg-card rounded-xl shadow-card p-5"> 
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"> 
+       <!-- 环形图容器 --> 
+       <div class="h-48 md:h-56"> 
+        <div class="w-full h-full" id="food-property-chart"> 
+        </div> 
+       </div> 
+       <!-- AI解读区域 --> 
+       <div> 
+        <div class="flex items-start mb-3"> 
+         <div class="bg-primary/10 p-2 rounded-full text-primary mr-3 mt-1"> 
+          <i class="fas fa-lightbulb"> </i> 
+         </div> 
+         <h3 class="text-base font-medium"> 饮食属性分析 </h3> 
+        </div> 
+        <p class="text-textLight text-sm mb-4"> 您今日凉性食物较多，建议晚餐选择温性食材如姜、鸡肉。 </p> 
+        <!-- 属性比例列表 --> 
+        <div class="space-y-2"> 
+         <div class="flex items-center justify-between"> 
+          <div class="flex items-center"> 
+           <div class="w-3 h-3 rounded-full bg-hot mr-2"> 
+           </div> 
+           <span class="text-sm"> 热性 </span> 
+          </div> 
+          <span class="text-sm text-textLight"> 15% </span> 
+         </div> 
+         <div class="flex items-center justify-between"> 
+          <div class="flex items-center"> 
+           <div class="w-3 h-3 rounded-full bg-warm mr-2"> 
+           </div> 
+           <span class="text-sm"> 温性 </span> 
+          </div> 
+          <span class="text-sm text-textLight"> 25% </span> 
+         </div> 
+         <div class="flex items-center justify-between"> 
+          <div class="flex items-center"> 
+           <div class="w-3 h-3 rounded-full bg-neutral mr-2"> 
+           </div> 
+           <span class="text-sm"> 平性 </span> 
+          </div> 
+          <span class="text-sm text-textLight"> 30% </span> 
+         </div> 
+         <div class="flex items-center justify-between"> 
+          <div class="flex items-center"> 
+           <div class="w-3 h-3 rounded-full bg-cool mr-2"> 
+           </div> 
+           <span class="text-sm"> 凉性 </span> 
+          </div> 
+          <span class="text-sm text-textLight"> 20% </span> 
+         </div> 
+         <div class="flex items-center justify-between"> 
+          <div class="flex items-center"> 
+           <div class="w-3 h-3 rounded-full bg-cold mr-2"> 
+           </div> 
+           <span class="text-sm"> 寒性 </span> 
+          </div> 
+          <span class="text-sm text-textLight"> 10% </span> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] k1l_环形图与AI解读 -- 包含一个环形图展示"温、热、平、凉、寒"五种属性食物的摄入比例，右侧为AI解读建议和具体比例列表 --> 
+     <!-- [MODULE] l2m_工具入口按钮 --> 
+     <div class="grid grid-cols-2 gap-4 mt-5"> 
+      <!-- 子午流注提醒按钮 --> 
+      <div class="bg-card rounded-xl shadow-card p-4 flex items-center justify-between card-hover cursor-pointer"> 
+       <div class="flex items-center"> 
+        <div class="bg-blue-100 p-3 rounded-lg text-blue-600 mr-3"> 
+         <i class="fas fa-clock"> </i> 
+        </div> 
+        <div> 
+         <h3 class="font-medium text-sm"> 子午流注提醒 </h3> 
+         <p class="text-textLight text-xs"> 根据时辰提醒饮食 </p> 
+        </div> 
+       </div> 
+       <label class="toggle-switch"> <input checked type="checkbox"> <span class="toggle-slider"> </span> </label> 
+      </div> 
+      <!-- 外食建议按钮 --> 
+      <div class="bg-card rounded-xl shadow-card p-4 flex items-center justify-between card-hover cursor-pointer"> 
+       <div class="flex items-center"> 
+        <div class="bg-orange-100 p-3 rounded-lg text-orange-600 mr-3"> 
+         <i class="fas fa-utensils"> </i> 
+        </div> 
+        <div> 
+         <h3 class="font-medium text-sm"> 外食建议 </h3> 
+         <p class="text-textLight text-xs"> 附近健康餐厅推荐 </p> 
+        </div> 
+       </div> 
+       <i class="fas fa-chevron-right text-textLight"> </i> 
+      </div> 
+     </div> 
+     <!-- [/MODULE] l2m_工具入口按钮 -- 包含两个并排的功能按钮："子午流注提醒"(开关形式)和"外食建议" --> 
+    </div> 
+    <!-- [/MODULE] i9j_饮食洞察区域 --> 
+   </div> 
+   <!-- [/MODULE] c3d_页面内容 --> 
+   <!-- [MODULE] q4r_底部导航栏 --> 
+   <div class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-10"> 
+    <div class="grid grid-cols-3 h-16"> 
+     <!-- 扫描 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-camera text-lg"> </i> <span class="text-xs mt-1"> 扫描 </span> </a> 
+     <!-- 日记 --> 
+     <a class="flex flex-col items-center justify-center text-primary" href="javascript:void(0);"> <i class="fas fa-book text-lg"> </i> <span class="text-xs mt-1 font-medium"> 日记 </span> </a> 
+     <!-- 我的 --> 
+     <a class="flex flex-col items-center justify-center text-textLight" href="javascript:void(0);"> <i class="fas fa-user text-lg"> </i> <span class="text-xs mt-1"> 我的 </span> </a> 
+    </div> 
+   </div> 
+   <!-- [/MODULE] q4r_底部导航栏 -- 包含扫描、日记、我的三个导航项，当前"日记"标签处于高亮选中状态 --> 
+  </div> 
+  <!-- [/MODULE] a1b_主内容区域 --> 
+  <!-- [JSMOD] m3n_饮食属性环形图 --> 
+  <script id="food-property-chart-script">
+   function _createForOfIteratorHelper(o, allowArrayLike) {
+  var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];
+  if (!it) {
+    if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
+      if (it) o = it;
+      var i = 0;
+      var F = function F() {};
+      return {
+        s: F,
+        n: function n() {
+          if (i >= o.length) return {
+            done: true
+          };
+          return {
+            done: false,
+            value: o[i++]
+          };
+        },
+        e: function e(_e) {
+          throw _e;
+        },
+        f: F
+      };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var normalCompletion = true,
+    didErr = false,
+    err;
+  return {
+    s: function s() {
+      it = it.call(o);
+    },
+    n: function n() {
+      var step = it.next();
+      normalCompletion = step.done;
+      return step;
+    },
+    e: function e(_e2) {
+      didErr = true;
+      err = _e2;
+    },
+    f: function f() {
+      try {
+        if (!normalCompletion && it.return != null) it.return();
+      } finally {
+        if (didErr) throw err;
+      }
+    }
+  };
+}
+function _unsupportedIterableToArray(o, minLen) {
+  if (!o) return;
+  if (typeof o === "string") return _arrayLikeToArray(o, minLen);
+  var n = Object.prototype.toString.call(o).slice(8, -1);
+  if (n === "Object" && o.constructor) n = o.constructor.name;
+  if (n === "Map" || n === "Set") return Array.from(o);
+  if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+}
+function _arrayLikeToArray(arr, len) {
+  if (len == null || len > arr.length) len = arr.length;
+  for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+  return arr2;
+}
+document.addEventListener('DOMContentLoaded', function () {
+  // 初始化饮食属性环形图
+  var chartDom = document.getElementById('food-property-chart');
+  var myChart = echarts.init(chartDom);
+  var option = {
+    tooltip: {
+      trigger: 'item',
+      formatter: '{a} <br/>{b}: {c}%'
+    },
+    legend: {
+      show: false
+    },
+    series: [{
+      name: '食物属性',
+      type: 'pie',
+      radius: ['40%', '70%'],
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderRadius: 8,
+        borderColor: '#fff',
+        borderWidth: 2
+      },
+      label: {
+        show: false,
+        position: 'center'
+      },
+      emphasis: {
+        label: {
+          show: true,
+          fontSize: '14',
+          fontWeight: 'bold'
+        }
+      },
+      labelLine: {
+        show: false
+      },
+      data: [{
+        value: 15,
+        name: '热性',
+        itemStyle: {
+          color: '#EA5455'
+        }
+      }, {
+        value: 25,
+        name: '温性',
+        itemStyle: {
+          color: '#FF9F43'
+        }
+      }, {
+        value: 30,
+        name: '平性',
+        itemStyle: {
+          color: '#6A8D73'
+        }
+      }, {
+        value: 20,
+        name: '凉性',
+        itemStyle: {
+          color: '#74B9FF'
+        }
+      }, {
+        value: 10,
+        name: '寒性',
+        itemStyle: {
+          color: '#9D8DF1'
+        }
+      }]
+    }]
+  };
+  myChart.setOption(option);
+
+  // 监听窗口大小变化，调整图表大小
+  window.addEventListener('resize', function () {
+    myChart.resize();
+  });
+
+  // 监听容器大小变化
+  var resizeObserver = new ResizeObserver(function (entries) {
+    var _iterator = _createForOfIteratorHelper(entries),
+      _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done;) {
+        var entry = _step.value;
+        myChart.resize();
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+  });
+  resizeObserver.observe(chartDom);
+});
+  </script> 
+  <!-- [/JSMOD] m3n_饮食属性环形图 -- 初始化展示"温、热、平、凉、寒"五种属性食物摄入比例的环形图，设置了交互提示和响应式调整 --> 
+  <!-- [JSMOD] n4o_空状态交互 --> 
+  <script id="empty-state-interactions">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 晚餐空状态卡片点击事件
+  var dinnerEmptyState = document.getElementById('dinner-empty-state');
+  if (dinnerEmptyState) {
+    dinnerEmptyState.addEventListener('click', function () {
+      alert('打开晚餐记录界面');
+    });
+  }
+
+  // 加餐空状态卡片点击事件
+  var snackEmptyState = document.getElementById('snack-empty-state');
+  if (snackEmptyState) {
+    snackEmptyState.addEventListener('click', function () {
+      alert('打开加餐记录界面');
+    });
+  }
+});
+  </script> 
+  <!-- [/JSMOD] n4o_空状态交互 -- 为晚餐和加餐的空状态卡片添加点击事件，点击后弹出提示 --> 
+  <!-- [JSMOD] o5p_导航栏交互 --> 
+  <script id="navigation-interaction">
+   document.addEventListener('DOMContentLoaded', function () {
+  // 获取所有导航项
+  var navItems = document.querySelectorAll('.q4r_底部导航栏 a');
+
+  // 为每个导航项添加点击事件
+  navItems.forEach(function (item, index) {
+    item.addEventListener('click', function () {
+      // 移除所有导航项的选中状态
+      navItems.forEach(function (nav) {
+        nav.classList.remove('text-primary');
+        nav.classList.add('text-textLight');
+      });
+
+      // 设置当前导航项为选中状态
+      item.classList.remove('text-textLight');
+      item.classList.add('text-primary');
+
+      // 导航项对应的页面名称
+      var pages = ['今日概览', '健康日记', '我的计划', '我的成长'];
+      console.log("\u5207\u6362\u5230".concat(pages[index], "\u9875\u9762"));
+    });
+  });
+});
+  </script> 
+  <!-- [/JSMOD] o5p_导航栏交互 -- 为底部导航栏添加点击交互效果，切换选中状态 -->   
+ </body>
+</html>
